@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KoboLedger — Offline Sales &amp; Stock Tracker</title>
+    <meta
+      name="description"
+      content="Offline-first sales, stock, and daily profit tracker for small shops with instant checkout, movement logs, and JSON backups."
+    />
+    <meta property="og:title" content="KoboLedger — Offline Sales &amp; Stock Tracker" />
+    <meta
+      property="og:description"
+      content="Record sales, track stock levels, and see daily profit without internet. Built for small shops on phone or laptop."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#065F46" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="KoboLedger" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('koboledger-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F7F8FA] text-[#0F172A] antialiased dark:bg-[#0B1120] dark:text-[#F1F5F9]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

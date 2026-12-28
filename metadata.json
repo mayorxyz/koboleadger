@@ -1,0 +1,6 @@
+{
+  "name": "KoboLedger",
+  "description": "Offline-first sales, stock, and daily profit tracker for small shops with instant checkout, movement logs, and JSON backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
