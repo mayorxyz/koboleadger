@@ -1,5 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { Stamp } from './PaperMarks';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -30,7 +31,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
@@ -38,39 +39,46 @@ export function ConfirmDialog({
         if (e.target === e.currentTarget && !busy) onCancel();
       }}
     >
-      <div className="sheet-enter max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl border border-[#E2E8F0] bg-white px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-xl sm:rounded-xl sm:p-6 dark:border-slate-700 dark:bg-[#0F172A]">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-300 sm:hidden dark:bg-slate-600" />
+      <div className="sheet-enter paper-sheet-raised max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain border-b-0 px-3.5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:border-b-[1.5px] sm:p-5">
+        <div className="mx-auto mb-3 h-1 w-10 bg-[var(--ink)] sm:hidden" />
 
-        <div className="flex items-start justify-between gap-3">
-          <h2
-            id="confirm-dialog-title"
-            className="text-base font-semibold text-[#0F172A] sm:text-lg dark:text-slate-100"
-          >
-            {title}
-          </h2>
+        <div className="flex items-start justify-between gap-2.5 pb-2.5 border-b-[1.5px] border-dotted border-[var(--ink)]">
+          <div className="min-w-0">
+            {destructive && (
+              <Stamp variant="dashed" size="xs" className="mb-1.5">
+                CONFIRM
+              </Stamp>
+            )}
+            <h2
+              id="confirm-dialog-title"
+              className="font-mono break-words text-sm font-bold uppercase tracking-tight text-[var(--ink)] sm:text-base"
+            >
+              {title}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
             aria-label="Close dialog"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:bg-slate-100 hover:text-[#0F172A] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="paper-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)]">
           {description}
         </p>
 
         {children && <div className="mt-4">{children}</div>}
 
-        <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
+        <div className="dotted-rule mt-6 pt-4 flex flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#334155] transition-colors duration-150 hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="paper-btn min-h-[44px] rounded-[2px] px-4 text-xs uppercase whitespace-nowrap shrink-0"
           >
             {cancelLabel}
           </button>
@@ -78,10 +86,8 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={busy}
-            className={`min-h-[44px] rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors duration-150 whitespace-nowrap shrink-0 disabled:opacity-60 ${
-              destructive
-                ? 'bg-[#B91C1C] hover:bg-[#991B1B]'
-                : 'bg-[#065F46] hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500'
+            className={`ink-btn min-h-[44px] rounded-[2px] px-5 text-xs uppercase whitespace-nowrap shrink-0 disabled:opacity-50 ${
+              destructive ? 'ring-2 ring-[var(--ink)] ring-offset-2 ring-offset-[var(--paper)]' : ''
             }`}
           >
             {busy ? 'Working…' : confirmLabel}

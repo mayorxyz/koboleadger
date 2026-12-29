@@ -25,8 +25,8 @@ export default defineConfig(() => {
           short_name: 'KoboLedger',
           description:
             'Record sales, track stock levels, and see daily profit without internet.',
-          theme_color: '#065F46',
-          background_color: '#F7F8FA',
+          theme_color: '#111111',
+          background_color: '#FFFFFF',
           display: 'standalone',
           start_url: '/',
           scope: '/',

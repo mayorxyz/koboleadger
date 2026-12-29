@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
   PackagePlus,
   ShoppingBag,
-  AlertTriangle,
   Store,
   Sparkles,
 } from 'lucide-react';
@@ -16,9 +15,11 @@ import { formatDateHeading } from '../services/dates';
 import { loadDemoData } from '../services/demo';
 import { SalesChart } from '../components/SalesChart';
 import { useToast } from '../components/Toast';
+import { Stamp, SignatureMark, ReceiptBarcode, TearLine, TapeStrip } from '../components/PaperMarks';
 
 export function Home() {
   const { showToast } = useToast();
+  const navigate = useNavigate();
   const [shopNameDraft, setShopNameDraft] = useState('');
   const [savingName, setSavingName] = useState(false);
   const [loadingDemo, setLoadingDemo] = useState(false);
@@ -41,16 +42,9 @@ export function Home() {
   if (!data) {
     return (
       <div className="space-y-6">
-        <div className="h-8 w-48 rounded-lg bg-slate-200/70 dark:bg-slate-800" />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-28 rounded-xl border border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#0F172A]"
-            />
-          ))}
-        </div>
-        <div className="h-72 rounded-xl border border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#0F172A]" />
+        <div className="paper-sheet h-36 opacity-50" />
+        <div className="paper-sheet h-44 opacity-50" />
+        <div className="paper-sheet h-64 opacity-50" />
       </div>
     );
   }
@@ -77,9 +71,9 @@ export function Home() {
     setLoadingDemo(true);
     try {
       await loadDemoData();
-      showToast('Demo shop data loaded.');
+      showToast('Sample shop data loaded.');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not load demo data.', 'error');
+      showToast(err instanceof Error ? err.message : 'Could not load sample data.', 'error');
     } finally {
       setLoadingDemo(false);
     }
@@ -87,90 +81,101 @@ export function Home() {
 
   if (isFirstRun) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6 py-4">
-        <div className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-slate-100 md:text-3xl">
-            Set up your shop
-          </h1>
-          <p className="text-sm leading-relaxed text-[#475569] dark:text-slate-300">
-            Everything stays saved on this device and works without internet. Follow
-            three quick steps to record your first sale.
-          </p>
-        </div>
-
-        <form
-          onSubmit={handleSaveShopName}
-          className="rounded-xl border border-[#E2E8F0] bg-white p-6 dark:border-slate-800 dark:bg-[#0F172A]"
-        >
-          <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#065F46] dark:bg-emerald-950/60 dark:text-emerald-300">
-              <Store className="h-5 w-5" />
+      <div className="fade-lift mx-auto max-w-xl py-4">
+        <div className="relative">
+          <TapeStrip className="z-10 -mb-[14px]" />
+          <div className="receipt-slip px-3.5 py-4 sm:px-6 sm:py-5">
+            <div className="flex flex-wrap items-start justify-between gap-2.5">
+              <div className="min-w-0 flex-1">
+                <p className="ink-print receipt-meta font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                  *** NEW SHOP REGISTER ***
+                </p>
+                <h1 className="page-title mt-1 text-[var(--ink)]">
+                  Set up your shop ledger
+                </h1>
+              </div>
+              <Stamp variant="outline" tilt="right" size="sm">
+                OPEN
+              </Stamp>
             </div>
-            <div className="min-w-0 flex-1">
-              <label
-                htmlFor="first-run-shop-name"
-                className="block text-sm font-semibold text-[#0F172A] dark:text-slate-100"
-              >
-                Step 1. What is your shop name?
-              </label>
-              <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
-                Shown on your navigation menu and printed receipts.
-              </p>
-              <div className="mt-3.5 flex flex-col gap-3 sm:flex-row">
-                <input
-                  id="first-run-shop-name"
-                  type="text"
-                  value={shopNameDraft}
-                  onChange={(e) => setShopNameDraft(e.target.value)}
-                  placeholder="e.g. Adebayo Provision Store"
-                  className="min-h-[44px] flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                  required
-                />
-                <button
-                  type="submit"
-                  disabled={savingName || !shopNameDraft.trim()}
-                  className="min-h-[44px] rounded-lg bg-[#065F46] px-5 py-2 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+
+          <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)]">
+            Everything prints and stays on this device. Works offline with zero internet.
+            Write your shop name below to open your register.
+          </p>
+
+          <TearLine className="my-5" />
+
+          <form onSubmit={handleSaveShopName} className="space-y-4">
+            <div className="flex items-start gap-3">
+              <Store className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor="first-run-shop-name"
+                  className="font-mono block text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
-                  Save name
-                </button>
+                  01. Shop Name
+                </label>
+                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                  Printed at the top of every receipt and Excel report.
+                </p>
+                <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+                  <input
+                    id="first-run-shop-name"
+                    type="text"
+                    value={shopNameDraft}
+                    onChange={(e) => setShopNameDraft(e.target.value)}
+                    placeholder="e.g. Àlàbí Provision Store"
+                    className="paper-input min-h-[48px] flex-1 px-3.5 text-base"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingName || !shopNameDraft.trim()}
+                    className="ink-btn min-h-[48px] shrink-0 rounded-[2px] px-6 text-xs uppercase tracking-[0.1em] disabled:opacity-45 whitespace-nowrap"
+                  >
+                    Save name
+                  </button>
+                </div>
               </div>
             </div>
+
+            <div className="dotted-rule grid gap-2 pt-4 font-mono text-xs text-[var(--ink-muted)] sm:grid-cols-2">
+              <p>
+                <strong className="text-[var(--ink)]">02. Add products</strong> — cost,
+                price, stock.
+              </p>
+              <p>
+                <strong className="text-[var(--ink)]">03. Record sales</strong> — receipt
+                &amp; profit live.
+              </p>
+            </div>
+          </form>
+
+          <TearLine label="DEMO" className="my-5" />
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-bold uppercase text-[var(--ink)]">
+                Want to test it first?
+              </p>
+              <p className="text-xs text-[var(--ink-muted)]">
+                Load sample items and 7 days of receipts.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLoadDemo}
+              disabled={loadingDemo}
+              className="paper-btn inline-flex min-h-[44px] items-center gap-2 rounded-[2px] px-4 text-xs uppercase tracking-[0.06em] disabled:opacity-60 whitespace-nowrap"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              {loadingDemo ? 'Loading…' : 'Load sample data'}
+            </button>
           </div>
 
-          <div className="mt-6 grid gap-4 border-t border-[#F1F5F9] pt-5 dark:border-slate-800 sm:grid-cols-2">
-            <div className="text-sm leading-relaxed text-[#64748B] dark:text-slate-400">
-              <span className="font-medium text-[#0F172A] dark:text-slate-200">
-                Step 2.
-              </span>{' '}
-              Add your first product with cost and selling price.
-            </div>
-            <div className="text-sm leading-relaxed text-[#64748B] dark:text-slate-400">
-              <span className="font-medium text-[#0F172A] dark:text-slate-200">
-                Step 3.
-              </span>{' '}
-              Make your first sale and see profit update right away.
-            </div>
+          <SignatureMark label="Prepared by" name="Shop Owner" className="mt-6" />
           </div>
-        </form>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white px-6 py-5 dark:border-slate-800 dark:bg-[#0F172A]">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#0F172A] dark:text-slate-100">
-              Just exploring?
-            </p>
-            <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-              Load sample products and 7 days of sales to preview charts and reports.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleLoadDemo}
-            disabled={loadingDemo}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
-          >
-            <Sparkles className="h-4 w-4 text-[#065F46] dark:text-emerald-400" />
-            {loadingDemo ? 'Loading…' : 'Load demo data'}
-          </button>
         </div>
       </div>
     );
@@ -181,289 +186,278 @@ export function Home() {
       ? Math.round((summary.todayProfitKobo / summary.todaySalesKobo) * 100)
       : 0;
 
+  const actionItems = summary.lowStockProducts.slice(0, 6);
+
   return (
-    <div className="space-y-6">
-      {/* Header Row */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
-            {formatDateHeading(summary.todayKey)} · {summary.todayKey}
-          </p>
-          <h1 className="mt-1 truncate text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl dark:text-slate-100">
-            {shopName || 'Home'}
-          </h1>
-        </div>
-        <Link
-          to="/sell"
-          className="hidden min-h-[44px] items-center gap-2 rounded-lg bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors whitespace-nowrap shrink-0 md:inline-flex"
-        >
-          <ShoppingBag className="h-4 w-4" />
-          New sale
-        </Link>
+    <div className="fade-lift min-w-0 space-y-5 sm:space-y-6">
+      {/* 1. TODAY'S SALES — Printed Daily Register Slip */}
+      <div className="relative">
+        <TapeStrip className="z-10 -mb-[14px]" />
+        <section aria-label="Today's sales" className="receipt-slip px-3.5 py-4 sm:px-6 sm:py-5">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <p className="ink-print receipt-meta font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] break-words">
+                *** DAILY REGISTER · {summary.todayKey} ***
+              </p>
+              <p className="ink-print mt-0.5 text-[11px] uppercase tracking-[0.06em] text-[var(--ink)]">
+                {formatDateHeading(summary.todayKey)}
+              </p>
+            </div>
+            <Stamp variant="outline" tilt="right" size="sm">
+              {summary.todaySaleCount > 0 ? 'ACTIVE' : 'READY'}
+            </Stamp>
+          </div>
+
+          <div className="dotted-rule my-3 sm:my-4" />
+
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+            <div className="min-w-0 flex-1">
+              <Link to="/sales?date=today" className="group block max-w-full overflow-hidden">
+                <span className="font-mono block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)] sm:text-[11px]">
+                  Today’s Total Sales
+                </span>
+                <span className="hero-money mt-1 block font-bold tracking-tight text-[var(--ink)] group-hover:underline">
+                  {formatNaira(summary.todaySalesKobo)}
+                </span>
+              </Link>
+
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-[var(--ink-muted)]">
+                <span className="whitespace-nowrap">
+                  SLIPS: <strong className="text-[var(--ink)]">{summary.todaySaleCount}</strong>
+                </span>
+                <span aria-hidden="true" className="hidden min-[360px]:inline">|</span>
+                <span className="whitespace-nowrap">
+                  ITEMS: <strong className="text-[var(--ink)]">{summary.todayItemsSold}</strong>
+                </span>
+                <span aria-hidden="true" className="hidden min-[440px]:inline">|</span>
+                <span className="whitespace-nowrap">
+                  PROFIT:{' '}
+                  <strong className="text-[var(--ink)]">
+                    {formatNaira(summary.todayProfitKobo)}
+                    {summary.todaySalesKobo > 0 ? ` (${todayMarginPct}%)` : ''}
+                  </strong>
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                to="/sell"
+                className="ink-btn inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[2px] px-4 text-[11px] uppercase tracking-[0.08em] whitespace-nowrap sm:flex-none sm:px-5"
+              >
+                <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
+                Record sale
+              </Link>
+              <Link
+                to="/sales?date=today"
+                className="paper-btn inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[2px] px-3.5 text-[11px] uppercase tracking-[0.06em] whitespace-nowrap sm:flex-none"
+              >
+                View slips
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="paper-crease my-3.5" aria-hidden="true" />
+
+          <div className="dashed-rule pt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ink-print text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+            <span className="truncate max-w-full">{shopName || 'KoboLedger'}</span>
+            <span className="whitespace-nowrap">Stock Value: {formatNaira(summary.totalStockValueKobo)}</span>
+          </div>
+        </section>
       </div>
 
+      {/* First-steps prompt if catalog is empty */}
       {totalProducts === 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-slate-800 dark:bg-[#0F172A]">
+        <section className="paper-sheet-raised flex flex-wrap items-center justify-between gap-4 p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#065F46] dark:bg-emerald-950/60 dark:text-emerald-300">
-              <PackagePlus className="h-5 w-5" />
-            </div>
+            <PackagePlus className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ink)]" />
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-[#0F172A] dark:text-slate-100">
+              <h2 className="font-mono text-sm font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
                 Add your first product
               </h2>
-              <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-                Enter cost price, selling price, and opening stock so you can start selling.
+              <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                Add items one by one, or import a list from Excel.
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleLoadDemo}
               disabled={loadingDemo}
-              className="min-h-[42px] rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 whitespace-nowrap"
+              className="paper-btn min-h-[44px] rounded-[2px] px-4 text-xs uppercase whitespace-nowrap"
             >
-              {loadingDemo ? 'Loading…' : 'Load demo data'}
+              {loadingDemo ? 'Loading…' : 'Load sample'}
             </button>
             <Link
               to="/products/new"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#065F46] px-4 py-2 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 whitespace-nowrap"
+              className="ink-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] px-4 text-xs uppercase whitespace-nowrap"
             >
               Add product
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-        </div>
+        </section>
       )}
 
-      {totalProducts > 0 && totalSales === 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-slate-800 dark:bg-[#0F172A]">
+      {/* 2. NEEDS ACTION — Printed Checklist Sheet */}
+      <section aria-label="Items needing action" className="paper-sheet p-3.5 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-[1.5px] border-[var(--ink)]">
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-[#0F172A] dark:text-slate-100">
-              Ready for your first sale
+            <h2 className="section-title text-[var(--ink)]">
+              Needs Action
             </h2>
-            <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-              You have {totalProducts} {totalProducts === 1 ? 'product' : 'products'} in stock.
-              Open Sell to record a transaction.
+            <p className="mt-0.5 font-mono text-[10.5px] text-[var(--ink-muted)] sm:text-[11px]">
+              {summary.lowStockProducts.length === 0
+                ? `${summary.activeProductsCount} active items · All stocked`
+                : `${summary.lowStockProducts.length} item(s) low or out of stock`}
             </p>
           </div>
-          <Link
-            to="/sell"
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#065F46] px-4 py-2 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 whitespace-nowrap"
-          >
-            Make first sale
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
-
-      {/* KPI Strip — 1 col at 320px, 2 col at 340px+, 4 col on desktop so numbers never crowd */}
-      <div className="grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 dark:border-slate-800 dark:bg-[#0F172A]">
-          <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
-            Today’s sales
-          </p>
-          <p className="mt-2 break-words font-mono text-lg font-semibold tabular-nums text-[#0F172A] dark:text-slate-100 sm:text-2xl">
-            {formatNaira(summary.todaySalesKobo)}
-          </p>
-          <p className="mt-1.5 text-xs text-[#64748B] tabular-nums dark:text-slate-400">
-            {summary.todaySaleCount} {summary.todaySaleCount === 1 ? 'sale' : 'sales'} ·{' '}
-            {summary.todayItemsSold} items
-          </p>
-        </div>
-
-        <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0F172A]">
-          <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
-            Today’s profit
-          </p>
-          <p
-            className={`mt-2 break-words font-mono text-lg font-semibold tabular-nums sm:text-2xl ${
-              summary.todayProfitKobo < 0
-                ? 'text-[#B91C1C] dark:text-red-400'
-                : 'text-[#047857] dark:text-emerald-400'
-            }`}
-          >
-            {formatNaira(summary.todayProfitKobo)}
-          </p>
-          <p className="mt-1.5 text-xs text-[#64748B] tabular-nums dark:text-slate-400">
-            {summary.todaySalesKobo > 0
-              ? `${todayMarginPct}% margin`
-              : 'After cost & discounts'}
-          </p>
-        </div>
-
-        <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0F172A]">
-          <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
-            Low stock
-          </p>
-          <p
-            className={`mt-2 font-mono text-lg font-semibold tabular-nums sm:text-2xl ${
-              summary.lowStockProducts.length > 0
-                ? 'text-[#B45309] dark:text-amber-400'
-                : 'text-[#0F172A] dark:text-slate-100'
-            }`}
-          >
-            {summary.lowStockProducts.length}
-          </p>
-          <p className="mt-1.5 text-xs text-[#64748B] tabular-nums dark:text-slate-400">
-            {summary.outOfStockCount > 0
-              ? `${summary.outOfStockCount} out of stock`
-              : `${summary.activeProductsCount} active`}
-          </p>
-        </div>
-
-        <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-[#0F172A]">
-          <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
-            Stock value (cost)
-          </p>
-          <p className="mt-2 break-words font-mono text-lg font-semibold tabular-nums text-[#0F172A] dark:text-slate-100 sm:text-2xl">
-            {formatNaira(summary.totalStockValueKobo)}
-          </p>
-          <p className="mt-1.5 text-xs text-[#64748B] dark:text-slate-400">
-            Inventory on hand
-          </p>
-        </div>
-      </div>
-
-      {/* Main Chart + Best Sellers */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <section className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0F172A] lg:col-span-2">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-base font-semibold text-[#0F172A] dark:text-slate-100">
-                Last 7 days
-              </h2>
-              <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-                Voided sales are excluded. Dates use this device’s local time.
-              </p>
-            </div>
-            <Link
-              to="/sales"
-              className="text-xs font-medium text-[#065F46] hover:underline dark:text-emerald-400 whitespace-nowrap"
-            >
-              View sales history
-            </Link>
-          </div>
-          <SalesChart data={summary.last7Days} />
-        </section>
-
-        <section className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0F172A]">
-          <div className="mb-4 flex items-baseline justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#0F172A] dark:text-slate-100">
-              Best sellers
-            </h2>
-            <Link
-              to="/reports?tab=sellers"
-              className="text-xs font-medium text-[#065F46] hover:underline dark:text-emerald-400 whitespace-nowrap"
-            >
-              See report
-            </Link>
-          </div>
-
-          {summary.bestSellers.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#64748B] dark:text-slate-400">
-              Sales from the last 7 days will rank your top items here.
-            </p>
-          ) : (
-            <ul className="divide-y divide-[#F1F5F9] dark:divide-slate-800">
-              {summary.bestSellers.map((item, idx) => (
-                <li
-                  key={item.productId}
-                  className="flex items-center justify-between gap-3 py-3"
-                >
-                  <div className="min-w-0 flex-1">
-                    <Link
-                      to={`/products/${item.productId}`}
-                      className="block truncate text-sm font-medium text-[#0F172A] hover:text-[#065F46] dark:text-slate-100 dark:hover:text-emerald-400"
-                    >
-                      {idx + 1}. {item.name}
-                    </Link>
-                    <p className="mt-0.5 text-xs text-[#64748B] tabular-nums dark:text-slate-400">
-                      {item.qtySold} sold
-                    </p>
-                  </div>
-                  <span className="shrink-0 font-mono text-sm font-medium tabular-nums text-[#0F172A] dark:text-slate-100">
-                    {formatNairaExact(item.revenueKobo)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
-
-      {/* Low Stock Alerts */}
-      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0F172A]">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <AlertTriangle
-              className={`h-4 w-4 shrink-0 ${
-                summary.lowStockProducts.length > 0
-                  ? 'text-[#B45309] dark:text-amber-400'
-                  : 'text-[#64748B] dark:text-slate-400'
-              }`}
-            />
-            <h2 className="text-base font-semibold text-[#0F172A] dark:text-slate-100">
-              Low-stock alerts
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/reports?tab=restock"
-              className="text-xs font-medium text-[#065F46] hover:underline dark:text-emerald-400 whitespace-nowrap"
+              className="paper-btn inline-flex min-h-[36px] items-center rounded-[2px] px-2.5 text-[10px] uppercase tracking-[0.05em] whitespace-nowrap sm:min-h-[38px] sm:px-3 sm:text-[11px]"
             >
               Restock list
             </Link>
             <Link
               to="/reports?tab=closing"
-              className="text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:underline dark:text-slate-300 dark:hover:text-white whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center px-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-[var(--ink)] underline underline-offset-4 whitespace-nowrap sm:text-[11px]"
             >
-              Daily closing
+              Close day
             </Link>
           </div>
         </div>
 
-        {summary.lowStockProducts.length === 0 ? (
-          <p className="py-4 text-sm text-[#64748B] dark:text-slate-400">
-            {summary.activeProductsCount === 0
-              ? 'No products added yet.'
-              : 'All active products are above their low-stock level.'}
-          </p>
+        {actionItems.length === 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-2.5 py-4 sm:py-5">
+            <p className="text-xs text-[var(--ink-muted)] sm:text-sm">
+              {summary.activeProductsCount === 0
+                ? 'No products added yet.'
+                : 'All active products are above their low-stock alert level.'}
+            </p>
+            {summary.activeProductsCount > 0 && (
+              <Stamp variant="outline" tilt="left">
+                STOCK OK
+              </Stamp>
+            )}
+          </div>
         ) : (
-          <ul className="divide-y divide-[#F1F5F9] dark:divide-slate-800">
-            {summary.lowStockProducts.slice(0, 8).map((p) => (
-              <li key={p.id}>
-                <Link
-                  to={`/products/${p.id}`}
-                  className="-mx-2 flex min-h-[56px] items-center justify-between gap-4 rounded-lg px-2 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-[#0F172A] dark:text-slate-100">
-                      {p.name}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
-                      {p.category} · Alert at {p.lowStockLevel}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3 text-right">
-                    <span
-                      className={`font-mono text-sm font-semibold tabular-nums whitespace-nowrap ${
-                        p.stock === 0
-                          ? 'text-[#B91C1C] dark:text-red-400'
-                          : 'text-[#B45309] dark:text-amber-400'
-                      }`}
-                    >
-                      {p.stock === 0 ? 'Out of stock' : `${p.stock} left`}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-[#94A3B8]" />
-                  </div>
-                </Link>
-              </li>
-            ))}
+          <ul className="divide-y divide-dotted divide-[var(--ink)]">
+            {actionItems.map((p) => {
+              const out = p.stock === 0;
+              return (
+                <li key={p.id}>
+                  <Link
+                    to={`/products/${p.id}`}
+                    className="pressable -mx-1.5 flex min-h-[52px] items-center justify-between gap-2.5 px-1.5 py-2.5 hover:bg-[var(--paper-alt)] sm:min-h-[56px] sm:gap-3"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13px] font-semibold text-[var(--ink)] sm:text-sm">
+                        {p.name}
+                      </p>
+                      <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--ink-muted)] sm:text-[11px]">
+                        {p.category} · ALERT ≤ {p.lowStockLevel}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {out ? (
+                        <Stamp variant="solid" tilt="right">
+                          OUT
+                        </Stamp>
+                      ) : (
+                        <Stamp variant="dashed">{p.stock} LEFT</Stamp>
+                      )}
+                      <span className="hidden font-mono text-[10.5px] font-bold uppercase underline underline-offset-4 sm:inline whitespace-nowrap">
+                        Restock
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
+
+      {/* 3. LAST 7 DAYS CHART & BEST SELLERS */}
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
+        <section className="paper-sheet min-w-0 p-3.5 sm:p-5 xl:col-span-2">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-2 border-b-[1.5px] border-dotted border-[var(--ink)]">
+            <h2 className="section-title text-[var(--ink)]">
+              7-Day Printed Ledger
+            </h2>
+            <Link
+              to="/sales"
+              className="font-mono text-[10.5px] font-semibold uppercase underline underline-offset-4 text-[var(--ink)] whitespace-nowrap"
+            >
+              All slips
+            </Link>
+          </div>
+          <SalesChart
+            data={summary.last7Days}
+            onSelectDay={(dateKey) => navigate(`/sales?date=${dateKey}`)}
+          />
+        </section>
+
+        <section className="paper-sheet flex min-w-0 flex-col justify-between p-3.5 sm:p-5">
+          <div>
+            <div className="mb-2.5 flex items-center justify-between gap-2 pb-2 border-b-[1.5px] border-[var(--ink)]">
+              <h2 className="section-title text-[var(--ink)]">
+                Top Sellers
+              </h2>
+              <Link
+                to="/reports?tab=sellers"
+                className="font-mono text-[10.5px] font-semibold uppercase underline underline-offset-4 text-[var(--ink)] whitespace-nowrap"
+              >
+                Report
+              </Link>
+            </div>
+
+            {summary.bestSellers.length === 0 ? (
+              <p className="py-5 text-xs text-[var(--ink-muted)] sm:text-sm">
+                Top items from the last 7 days will print here.
+              </p>
+            ) : (
+              <ul className="divide-y divide-dotted divide-[var(--ink)]">
+                {summary.bestSellers.map((item, idx) => (
+                  <li key={item.productId}>
+                    <Link
+                      to={`/products/${item.productId}`}
+                      className="pressable -mx-1.5 flex min-h-[48px] items-center justify-between gap-2.5 px-1.5 py-2 hover:bg-[var(--paper-alt)]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[13px] font-semibold text-[var(--ink)] sm:text-sm">
+                          <span className="font-mono mr-1 text-[11px] text-[var(--ink-muted)]">
+                            {idx + 1}.
+                          </span>
+                          {item.name}
+                        </p>
+                        <p className="font-mono text-[10px] text-[var(--ink-muted)] sm:text-[10.5px]">
+                          {item.qtySold} sold
+                        </p>
+                      </div>
+                      <span className="shrink-0 money text-[11.5px] font-bold text-[var(--ink)] whitespace-nowrap sm:text-xs">
+                        {formatNairaExact(item.revenueKobo)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="mt-4 space-y-3">
+            <SignatureMark
+              label="Daily register"
+              name={shopName || 'KoboLedger'}
+              compact
+            />
+            <ReceiptBarcode code={`KL-${summary.todayKey.replaceAll('-', '')}`} />
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

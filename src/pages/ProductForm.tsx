@@ -13,6 +13,7 @@ import {
   parseNairaToKobo,
 } from '../services/money';
 import { useToast } from '../components/Toast';
+import { Stamp, TearLine } from '../components/PaperMarks';
 
 export function ProductForm() {
   const { id } = useParams<{ id: string }>();
@@ -133,9 +134,7 @@ export function ProductForm() {
   }
 
   if (loading) {
-    return (
-      <div className="h-64 rounded-xl border border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#0F172A]" />
-    );
+    return <div className="paper-sheet h-64 opacity-50" />;
   }
 
   if (notFound) {
@@ -143,12 +142,12 @@ export function ProductForm() {
       <div className="space-y-4">
         <Link
           to="/products"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+          className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs uppercase text-[var(--ink)] underline underline-offset-4"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           Back to Products
         </Link>
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B] dark:border-slate-800 dark:bg-[#0F172A] dark:text-slate-400">
+        <div className="paper-sheet p-8 text-center font-mono text-xs uppercase text-[var(--ink-muted)]">
           Product not found.
         </div>
       </div>
@@ -157,36 +156,41 @@ export function ProductForm() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <div className="flex items-center justify-between gap-3">
-        <Link
-          to={isEditing && productId ? `/products/${productId}` : '/products'}
-          className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {isEditing ? 'Back to product' : 'Back to Products'}
-        </Link>
-      </div>
-
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-6 rounded-xl border border-[#E2E8F0] bg-white p-6 dark:border-slate-800 dark:bg-[#0F172A]"
+      <Link
+        to={isEditing && productId ? `/products/${productId}` : '/products'}
+        className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-semibold uppercase text-[var(--ink)] underline underline-offset-4"
       >
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#0F172A] dark:text-slate-100">
-            {isEditing ? 'Edit product' : 'Add product'}
-          </h1>
-          <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-slate-400">
-            {isEditing
-              ? 'Price changes apply to new sales only. Past sales keep their original prices.'
-              : 'Money is stored in exact whole kobo so totals never drift.'}
-          </p>
+        <ArrowLeft className="h-3.5 w-3.5" />
+        {isEditing ? 'Back to product' : 'Back to Products'}
+      </Link>
+
+      <form onSubmit={handleSubmit} className="paper-sheet-raised space-y-4 p-3.5 sm:space-y-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-2.5">
+          <div className="min-w-0 flex-1">
+            <p className="receipt-meta font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              *** STOCK ENTRY FORM ***
+            </p>
+            <h1 className="page-title mt-1 text-[var(--ink)]">
+              {isEditing ? 'Edit Product' : 'Add Product'}
+            </h1>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              {isEditing
+                ? 'Price changes apply to new sales only. Past receipts keep their original prices.'
+                : 'Money is stored in exact whole kobo so totals never drift.'}
+            </p>
+          </div>
+          <Stamp variant="outline" tilt="right">
+            {isEditing ? 'EDIT' : 'NEW'}
+          </Stamp>
         </div>
+
+        <TearLine />
 
         <div className="space-y-4">
           <div>
             <label
               htmlFor="product-name"
-              className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+              className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
             >
               Product name
             </label>
@@ -197,14 +201,14 @@ export function ProductForm() {
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Indomie Onion 70g"
               required
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="paper-input mt-1.5 min-h-[46px] w-full px-3.5 text-base sm:text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="product-category"
-              className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+              className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
             >
               Category
             </label>
@@ -215,7 +219,7 @@ export function ProductForm() {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="e.g. Noodles, Beverages, Household"
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="paper-input mt-1.5 min-h-[46px] w-full px-3.5 text-base sm:text-sm"
             />
             <datalist id="category-suggestions">
               {categories.map((cat) => (
@@ -228,7 +232,7 @@ export function ProductForm() {
             <div>
               <label
                 htmlFor="product-cost"
-                className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+                className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
               >
                 Cost price (₦)
               </label>
@@ -240,14 +244,14 @@ export function ProductForm() {
                 onChange={(e) => setCostInput(e.target.value)}
                 placeholder="0.00"
                 required
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                className="paper-input money mt-1.5 min-h-[46px] w-full px-3.5 text-base font-semibold sm:text-sm"
               />
             </div>
 
             <div>
               <label
                 htmlFor="product-price"
-                className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+                className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
               >
                 Selling price (₦)
               </label>
@@ -259,21 +263,15 @@ export function ProductForm() {
                 onChange={(e) => setPriceInput(e.target.value)}
                 placeholder="0.00"
                 required
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                className="paper-input money mt-1.5 min-h-[46px] w-full px-3.5 text-base font-semibold sm:text-sm"
               />
             </div>
           </div>
 
           {previewProfit !== null && (costInput !== '' || priceInput !== '') && (
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-4 py-3 text-xs dark:bg-slate-800/70">
-              <span className="text-[#475569] dark:text-slate-300">Profit per unit</span>
-              <span
-                className={`font-mono font-semibold tabular-nums ${
-                  previewProfit < 0
-                    ? 'text-[#B91C1C] dark:text-red-400'
-                    : 'text-[#047857] dark:text-emerald-400'
-                }`}
-              >
+            <div className="flex items-center justify-between gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-4 py-3 font-mono text-xs">
+              <span className="uppercase text-[var(--ink-muted)]">Profit per unit</span>
+              <span className="money font-bold text-[var(--ink)]">
                 {formatNairaExact(previewProfit)}
                 {previewMargin !== null ? ` (${previewMargin}%)` : ''}
               </span>
@@ -285,7 +283,7 @@ export function ProductForm() {
               <div>
                 <label
                   htmlFor="product-stock"
-                  className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
                   Opening stock
                 </label>
@@ -297,7 +295,7 @@ export function ProductForm() {
                   value={stockInput}
                   onChange={(e) => setStockInput(e.target.value)}
                   required
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="paper-input money mt-1.5 min-h-[46px] w-full px-3.5 text-base font-semibold sm:text-sm"
                 />
               </div>
             )}
@@ -305,7 +303,7 @@ export function ProductForm() {
             <div>
               <label
                 htmlFor="product-low-stock"
-                className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+                className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
               >
                 Low-stock alert level
               </label>
@@ -317,7 +315,7 @@ export function ProductForm() {
                 value={lowStockInput}
                 onChange={(e) => setLowStockInput(e.target.value)}
                 required
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                className="paper-input money mt-1.5 min-h-[46px] w-full px-3.5 text-base font-semibold sm:text-sm"
               />
             </div>
           </div>
@@ -326,24 +324,24 @@ export function ProductForm() {
         {errorMsg && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
+            className="flex items-start gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#F1F5F9] pt-4 dark:border-slate-800">
+        <div className="dotted-rule flex flex-wrap items-center justify-end gap-3 pt-4">
           <Link
             to={isEditing && productId ? `/products/${productId}` : '/products'}
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#334155] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap"
+            className="paper-btn inline-flex min-h-[44px] items-center rounded-[2px] px-4 text-xs uppercase whitespace-nowrap"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[44px] rounded-lg bg-[#065F46] px-5 py-2 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:opacity-60 whitespace-nowrap"
+            className="ink-btn min-h-[44px] rounded-[2px] px-5 text-xs uppercase disabled:opacity-50 whitespace-nowrap"
           >
             {saving ? 'Saving…' : isEditing ? 'Save changes' : 'Add product'}
           </button>

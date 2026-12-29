@@ -38,6 +38,7 @@ import { HelpGuideSheet } from '../components/HelpGuideSheet';
 import { prepareEverythingExcelFile } from '../services/excelExport';
 import { useToast } from '../components/Toast';
 import { useTheme } from '../hooks/useTheme';
+import { Stamp } from '../components/PaperMarks';
 
 export function Settings() {
   const { showToast } = useToast();
@@ -217,56 +218,56 @@ export function Settings() {
   };
 
   return (
-    <div className="mx-auto min-w-0 max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F1F5F9]">
+    <div className="fade-lift mx-auto min-w-0 max-w-2xl space-y-4 sm:space-y-5">
+      <div className="pb-2.5 border-b-[1.5px] border-dotted border-[var(--ink)]">
+        <h1 className="page-title text-[var(--ink)]">
           Settings
         </h1>
-        <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
-          Database schema v{DB_VERSION} · Stored locally in IndexedDB
+        <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
+          Schema v{DB_VERSION} · Local IndexedDB storage
         </p>
       </div>
 
       {/* Appearance */}
-      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-              Appearance
+      <section className="paper-sheet p-3.5 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h2 className="section-title text-[var(--ink)]">
+              Paper Theme
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-              Switch between light and dark themes for comfortable viewing day or night.
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              Switch between white receipt paper and inverted black ink mode.
             </p>
           </div>
           <div
             role="group"
             aria-label="Theme selection"
-            className="flex shrink-0 items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-[#1E293B]"
+            className="flex shrink-0 items-center border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"
           >
             <button
               type="button"
               onClick={() => setTheme('light')}
               aria-pressed={theme === 'light'}
-              className={`inline-flex min-h-[42px] items-center gap-2 rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap sm:text-sm ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 border-r border-[var(--ink)] px-3 font-mono text-[11px] uppercase whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 theme === 'light'
-                  ? 'bg-white text-[#0F172A] shadow-sm dark:bg-[#0F172A] dark:text-[#F1F5F9]'
-                  : 'text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F1F5F9]'
+                  ? 'bg-[var(--ink)] font-bold text-[var(--paper)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--paper-alt)]'
               }`}
             >
-              <Sun className="h-4 w-4" />
+              <Sun className="h-3.5 w-3.5" />
               Light
             </button>
             <button
               type="button"
               onClick={() => setTheme('dark')}
               aria-pressed={theme === 'dark'}
-              className={`inline-flex min-h-[42px] items-center gap-2 rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap sm:text-sm ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 px-3 font-mono text-[11px] uppercase whitespace-nowrap sm:px-3.5 sm:text-xs ${
                 theme === 'dark'
-                  ? 'bg-white text-[#0F172A] shadow-sm dark:bg-[#0F172A] dark:text-[#F1F5F9]'
-                  : 'text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F1F5F9]'
+                  ? 'bg-[var(--ink)] font-bold text-[var(--paper)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--paper-alt)]'
               }`}
             >
-              <Moon className="h-4 w-4" />
+              <Moon className="h-3.5 w-3.5" />
               Dark
             </button>
           </div>
@@ -274,25 +275,25 @@ export function Settings() {
       </section>
 
       {/* Shop Identity */}
-      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
-        <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-          Shop name
+      <section className="paper-sheet p-3.5 sm:p-5">
+        <h2 className="section-title text-[var(--ink)]">
+          Shop Name
         </h2>
-        <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-          Shown in navigation and printed receipts.
+        <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+          Printed on navigation, receipts, and Excel reports.
         </p>
-        <form onSubmit={handleSaveName} className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <form onSubmit={handleSaveName} className="mt-3.5 flex flex-col gap-2.5 sm:flex-row">
           <input
             type="text"
             value={shopName}
             onChange={(e) => setShopName(e.target.value)}
             placeholder="Your shop name"
-            className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#065F46] focus:outline-none dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F1F5F9] dark:placeholder:text-[#64748B] dark:focus:border-[#34D399]"
+            className="paper-input min-h-[42px] min-w-0 flex-1 px-3 text-base sm:text-sm"
           />
           <button
             type="submit"
             disabled={savingName}
-            className="min-h-[44px] shrink-0 rounded-lg bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#047857] disabled:opacity-60 whitespace-nowrap dark:bg-[#059669] dark:hover:bg-[#10B981]"
+            className="ink-btn min-h-[42px] shrink-0 rounded-[2px] px-4 text-[11px] uppercase disabled:opacity-50 whitespace-nowrap sm:text-xs"
           >
             {savingName ? 'Saving…' : 'Save'}
           </button>
@@ -300,50 +301,57 @@ export function Settings() {
       </section>
 
       {/* Backup & Restore */}
-      <section className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
-        <div>
-          <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-            Backup and restore
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-            Clearing browser data removes local records. Export a JSON backup regularly
-            and save it to Google Drive, WhatsApp, or your laptop.
-          </p>
-          {meta?.lastBackupAt && (
-            <p className="mt-2 text-xs font-medium text-[#047857] dark:text-[#34D399]">
-              Last backup: {formatDateTime(new Date(meta.lastBackupAt).getTime())}
+      <section className="paper-sheet space-y-3.5 p-3.5 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="section-title text-[var(--ink)]">
+              Backup &amp; Restore
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Clearing browser data removes local records. Save a JSON backup regularly
+              to Google Drive, WhatsApp, or your laptop.
             </p>
+          </div>
+          {meta?.lastBackupAt && (
+            <Stamp variant="outline">
+              BACKED UP
+            </Stamp>
           )}
         </div>
+        {meta?.lastBackupAt && (
+          <p className="font-mono text-[11px] text-[var(--ink-muted)]">
+            Last backup: {formatDateTime(new Date(meta.lastBackupAt).getTime())}
+          </p>
+        )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="dotted-rule pt-3.5 grid grid-cols-1 gap-2 min-[380px]:flex min-[380px]:flex-wrap">
           <button
             type="button"
             onClick={handleExport}
             disabled={busy}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-[#065F46] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#047857] disabled:opacity-60 whitespace-nowrap dark:bg-[#059669] dark:hover:bg-[#10B981]"
+            className="ink-btn inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase disabled:opacity-50 whitespace-nowrap sm:px-3.5 sm:text-xs"
           >
-            <Download className="h-4 w-4" />
-            Export JSON backup
+            <Download className="h-3.5 w-3.5" />
+            Export JSON
           </button>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={busy}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50 disabled:opacity-60 whitespace-nowrap dark:border-[#334155] dark:bg-[#111827] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]"
+            className="paper-btn inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase disabled:opacity-50 whitespace-nowrap sm:px-3.5 sm:text-xs"
           >
-            <Upload className="h-4 w-4" />
-            Restore from file
+            <Upload className="h-3.5 w-3.5" />
+            Restore file
           </button>
 
           <button
             type="button"
             onClick={() => setExcelOpen(true)}
             disabled={busy}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:bg-slate-50 disabled:opacity-60 whitespace-nowrap dark:border-[#334155] dark:bg-[#111827] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]"
+            className="paper-btn inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase disabled:opacity-50 whitespace-nowrap sm:px-3.5 sm:text-xs"
           >
-            <FileSpreadsheet className="h-4 w-4 text-[#065F46] dark:text-[#34D399]" />
+            <FileSpreadsheet className="h-3.5 w-3.5" />
             Date-range Excel
           </button>
 
@@ -351,9 +359,9 @@ export function Settings() {
             type="button"
             onClick={() => setExportAllOpen(true)}
             disabled={busy}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-[#065F46]/40 bg-[#ECFDF5] px-4 py-2.5 text-sm font-medium text-[#065F46] transition-colors duration-150 hover:bg-emerald-100 disabled:opacity-60 whitespace-nowrap dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+            className="paper-btn paper-sheet-sm inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase disabled:opacity-50 whitespace-nowrap sm:px-3.5 sm:text-xs"
           >
-            <FileSpreadsheet className="h-4 w-4" />
+            <FileSpreadsheet className="h-3.5 w-3.5" />
             Export everything
           </button>
           <input
@@ -368,7 +376,7 @@ export function Settings() {
         {importError && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900/60 dark:bg-red-950/40 dark:text-[#FCA5A5]"
+            className="flex items-start gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="break-words">{importError}</span>
@@ -377,54 +385,54 @@ export function Settings() {
       </section>
 
       {/* Offline Install */}
-      <section className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
-        <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-          Install for offline use
+      <section className="paper-sheet space-y-2.5 p-3.5 sm:p-5">
+        <h2 className="section-title text-[var(--ink)]">
+          Install For Offline Use
         </h2>
-        <p className="text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+        <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
           Install KoboLedger to your home screen or desktop so it opens fast and sells
-          even without an internet connection.
+          without internet.
         </p>
         <PWAInstallButton variant="settings" />
       </section>
 
       {/* Quick Help Guide */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-            Quick help guide
+      <section className="paper-sheet flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-5">
+        <div className="min-w-0 flex-1">
+          <h2 className="section-title text-[var(--ink)]">
+            Quick Help Guide
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-            Short step-by-step guide on how to sell, restock, and back up your records.
+          <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+            Short steps on how to sell, restock, and back up your records.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-[#334155] dark:bg-[#111827] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]"
+          className="paper-btn inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase whitespace-nowrap sm:px-3.5 sm:text-xs"
         >
-          <HelpCircle className="h-4 w-4 text-[#065F46] dark:text-[#34D399]" />
+          <HelpCircle className="h-3.5 w-3.5" />
           Open guide
         </button>
       </section>
 
       {/* Storage Persistence */}
-      <section className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
-        <div className="flex items-start gap-3">
-          <HardDrive className="mt-0.5 h-5 w-5 shrink-0 text-[#475569] dark:text-[#94A3B8]" />
+      <section className="paper-sheet space-y-3 p-3.5 sm:p-5">
+        <div className="flex items-start gap-2.5">
+          <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-              Device storage status
+            <h2 className="section-title text-[var(--ink)]">
+              Device Storage
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--ink-muted)]">
               {storageInfo === null
                 ? 'Checking…'
                 : storageInfo.persisted
-                ? 'Persistent storage granted — the browser will not clear data automatically.'
-                : 'Best-effort storage — the browser may clear data if the device runs very low on space.'}
+                ? 'Persistent storage granted — browser will not clear data automatically.'
+                : 'Best-effort storage — browser may clear data if device runs very low on space.'}
             </p>
             {storageInfo?.usageBytes !== undefined && (
-              <p className="mt-1.5 break-words font-mono text-xs text-[#475569] tabular-nums dark:text-[#CBD5E1]">
+              <p className="mt-1 break-words money text-[10.5px] text-[var(--ink)]">
                 Using {formatBytes(storageInfo.usageBytes)}
                 {meta
                   ? ` · ${meta.productsCount} products · ${meta.salesCount} sales`
@@ -438,32 +446,32 @@ export function Settings() {
           <button
             type="button"
             onClick={handleRequestPersist}
-            className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-[#334155] dark:bg-[#111827] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]"
+            className="paper-btn min-h-[40px] rounded-[2px] px-3.5 text-[11px] uppercase sm:text-xs"
           >
             Request persistent storage
           </button>
         )}
       </section>
 
-      {/* Demo Data & Danger Zone */}
-      <section className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-[#1E293B] dark:bg-[#111827]">
+      {/* Data Management */}
+      <section className="paper-sheet space-y-3 p-3.5 sm:p-5 border-dashed">
         <div>
-          <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-            Data management
+          <h2 className="section-title text-[var(--ink)]">
+            Data Management
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+          <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
             Load sample shop records when empty, or erase all local records to start fresh.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-1 gap-2 min-[380px]:flex min-[380px]:flex-wrap">
           <button
             type="button"
             onClick={handleLoadDemo}
             disabled={busy || (meta?.productsCount ?? 0) > 0}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap dark:border-[#334155] dark:bg-[#111827] dark:text-[#F1F5F9] dark:hover:bg-[#1E293B]"
+            className="paper-btn inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase disabled:opacity-40 whitespace-nowrap sm:px-3.5 sm:text-xs"
           >
-            <Sparkles className="h-4 w-4 text-[#065F46] dark:text-[#34D399]" />
+            <Sparkles className="h-3.5 w-3.5" />
             Load demo data
           </button>
 
@@ -471,14 +479,14 @@ export function Settings() {
             type="button"
             onClick={() => setEraseOpen(true)}
             disabled={busy}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-[#B91C1C] transition-colors hover:bg-red-50 disabled:opacity-60 whitespace-nowrap dark:border-red-900/60 dark:bg-[#111827] dark:text-[#F87171] dark:hover:bg-red-950/40"
+            className="paper-btn inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border-dashed px-3 text-[11px] uppercase disabled:opacity-50 whitespace-nowrap sm:px-3.5 sm:text-xs"
           >
-            <Trash2 className="h-4 w-4" />
+            <Trash2 className="h-3.5 w-3.5" />
             Erase all data
           </button>
         </div>
         {(meta?.productsCount ?? 0) > 0 && (
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <p className="font-mono text-[10.5px] text-[var(--ink-muted)]">
             Erase existing data first if you want to load the demo dataset.
           </p>
         )}
@@ -495,11 +503,11 @@ export function Settings() {
         onCancel={() => setPendingRestore(null)}
       >
         {pendingRestore && (
-          <div className="space-y-1 rounded-lg bg-slate-50 p-3.5 text-xs text-[#475569] dark:bg-[#1E293B]/60 dark:text-[#CBD5E1]">
-            <p className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+          <div className="space-y-1 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] p-3.5 text-xs text-[var(--ink)]">
+            <p className="font-mono font-bold uppercase">
               Backup from {formatDateTime(new Date(pendingRestore.summary.exportedAt).getTime())}
             </p>
-            <p className="break-words font-mono tabular-nums">
+            <p className="break-words money text-[11px] text-[var(--ink-muted)]">
               {pendingRestore.summary.productsCount} products ·{' '}
               {pendingRestore.summary.salesCount} sales ·{' '}
               {pendingRestore.summary.stockMovementsCount} movements ·{' '}
@@ -510,7 +518,6 @@ export function Settings() {
         )}
       </ConfirmDialog>
 
-      {/* Erase Confirmation Dialog */}
       <ConfirmDialog
         open={eraseOpen}
         title="Erase all shop data?"

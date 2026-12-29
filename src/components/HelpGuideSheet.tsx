@@ -8,6 +8,7 @@ import {
   ArrowRight,
   WifiOff,
 } from 'lucide-react';
+import { Stamp } from './PaperMarks';
 
 interface HelpGuideSheetProps {
   open: boolean;
@@ -22,9 +23,9 @@ const GUIDES = [
     to: '/sell',
     cta: 'Open Sell',
     steps: [
-      'Tap Sell and tap any product to add it to the cart.',
+      'Tap Sell and tap any product to print it onto the slip.',
       'Adjust quantities, add a discount if needed, and pick Cash, Transfer, or POS.',
-      'Tap Complete sale. Stock updates immediately, and you can open or void the sale later in Sales.',
+      'Tap Complete sale. Stock updates live, and you can print or void the receipt in Sales.',
     ],
   },
   {
@@ -34,9 +35,9 @@ const GUIDES = [
     to: '/products',
     cta: 'Open Products',
     steps: [
-      'Go to Products and tap the item you received (or tap Import to load many items from Excel).',
-      'Tap Restock, enter the units added, and update the unit cost if the supplier price changed.',
-      'Cost is saved using a weighted average so profit stays realistic. Use Adjust count only for corrections or damage.',
+      'Go to Products and tap the item received (or tap Import to load items from Excel).',
+      'Tap Restock, enter the units added, and update unit cost if the supplier price changed.',
+      'Cost uses a weighted average so profit stays accurate. Use Correct count only for recounts or damage.',
     ],
   },
   {
@@ -48,7 +49,7 @@ const GUIDES = [
     steps: [
       'Open Settings and tap Export JSON backup regularly.',
       'Save the file somewhere safe (Google Drive, WhatsApp, email, or a laptop).',
-      'To move phones or recover cleared browser data, tap Restore from file and pick your backup. Use Export everything for a readable Excel copy.',
+      'To move phones or recover cleared browser data, tap Restore from file and pick your backup.',
     ],
   },
 ];
@@ -58,7 +59,7 @@ export function HelpGuideSheet({ open, onClose }: HelpGuideSheetProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="help-guide-title"
@@ -66,21 +67,20 @@ export function HelpGuideSheet({ open, onClose }: HelpGuideSheetProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="sheet-enter flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-white shadow-xl sm:rounded-xl dark:border-[#334155] dark:bg-[#0F172A]">
-        {/* Header */}
-        <div className="shrink-0 border-b border-[#F1F5F9] px-5 pt-3 pb-3 sm:px-6 sm:pt-5 dark:border-slate-800">
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-300 sm:hidden dark:bg-slate-600" />
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <HelpCircle className="h-5 w-5 shrink-0 text-[#065F46] dark:text-emerald-400" />
-              <div>
+      <div className="sheet-enter paper-sheet-raised flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden border-b-0 sm:border-b-[1.5px]">
+        <div className="shrink-0 border-b-[1.5px] border-dotted border-[var(--ink)] px-3.5 pt-3 pb-2.5 sm:px-5 sm:pt-4">
+          <div className="mx-auto mb-3 h-1 w-10 bg-[var(--ink)] sm:hidden" />
+          <div className="flex items-start justify-between gap-2.5">
+            <div className="flex min-w-0 items-center gap-2">
+              <HelpCircle className="h-4 w-4 shrink-0 text-[var(--ink)] sm:h-5 sm:w-5" />
+              <div className="min-w-0">
                 <h2
                   id="help-guide-title"
-                  className="text-base font-semibold text-[#0F172A] sm:text-lg dark:text-slate-100"
+                  className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[var(--ink)] sm:text-sm"
                 >
-                  Quick help guide
+                  Quick Help Guide
                 </h2>
-                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                <p className="text-[11px] text-[var(--ink-muted)] sm:text-xs">
                   Sell, restock, and keep your shop records safe
                 </p>
               </div>
@@ -89,38 +89,37 @@ export function HelpGuideSheet({ open, onClose }: HelpGuideSheetProps) {
               type="button"
               onClick={onClose}
               aria-label="Close help guide"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-slate-100 hover:text-[#0F172A] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="paper-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Body */}
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 py-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:px-6">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3.5 py-3.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-5">
           {GUIDES.map(({ id, title, icon: Icon, to, cta, steps }) => (
             <section
               key={id}
-              className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40"
+              className="paper-sheet bg-[var(--paper-alt)] p-4"
             >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-[#0F172A] dark:text-slate-100">
-                  <Icon className="h-4 w-4 shrink-0 text-[#065F46] dark:text-emerald-400" />
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-dotted border-[var(--ink)]">
+                <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
                   {title}
                 </h3>
                 <Link
                   to={to}
                   onClick={onClose}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-[#065F46] transition-colors hover:bg-emerald-50 whitespace-nowrap dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1 font-mono text-[11px] font-bold uppercase text-[var(--ink)] underline underline-offset-4 whitespace-nowrap"
                 >
                   {cta}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
-              <ol className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#475569] dark:text-slate-300">
+              <ol className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--ink-soft)]">
                 {steps.map((text, idx) => (
-                  <li key={idx} className="flex gap-2">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white font-mono text-[10px] font-semibold text-[#065F46] ring-1 ring-[#E2E8F0] dark:bg-slate-900 dark:text-emerald-400 dark:ring-slate-700">
+                  <li key={idx} className="flex gap-2.5">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] font-mono text-[10px] font-bold text-[var(--ink)]">
                       {idx + 1}
                     </span>
                     <span>{text}</span>
@@ -130,21 +129,25 @@ export function HelpGuideSheet({ open, onClose }: HelpGuideSheetProps) {
             </section>
           ))}
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-[#92400E] dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+          <div className="flex items-start gap-2.5 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper)] p-3.5 text-xs leading-relaxed text-[var(--ink)]">
             <WifiOff className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>
-              <strong>Offline tip:</strong> All sales, products, and Excel imports/exports
-              work without internet and stay on this device until you back them up.
-            </span>
+            <div className="space-y-1">
+              <Stamp variant="solid" size="xs">
+                OFFLINE TIP
+              </Stamp>
+              <p>
+                All sales, products, and Excel imports/exports work without internet and
+                stay on this device until you back them up.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="shrink-0 border-t border-[#E2E8F0] bg-white px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6 dark:border-slate-800 dark:bg-[#0F172A]">
+        <div className="shrink-0 border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] w-full rounded-lg bg-[#065F46] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            className="ink-btn min-h-[44px] w-full rounded-[2px] px-5 text-xs uppercase"
           >
             Got it
           </button>

@@ -27,6 +27,7 @@ import { prepareStockHistoryExcelFile } from '../services/excelExport';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ExcelExportSheet } from '../components/ExcelExportSheet';
 import { useToast } from '../components/Toast';
+import { Stamp, TearLine } from '../components/PaperMarks';
 
 export function ProductDetail() {
   const { id } = useParams<{ id: string }>();
@@ -54,9 +55,7 @@ export function ProductDetail() {
   }, [productId]);
 
   if (!data) {
-    return (
-      <div className="h-64 rounded-xl border border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#0F172A]" />
-    );
+    return <div className="paper-sheet h-64 opacity-50" />;
   }
 
   const { product, movements } = data;
@@ -65,12 +64,12 @@ export function ProductDetail() {
       <div className="space-y-4">
         <Link
           to="/products"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+          className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs uppercase text-[var(--ink)] underline underline-offset-4"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           Back to Products
         </Link>
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B] dark:border-slate-800 dark:bg-[#0F172A] dark:text-slate-400">
+        <div className="paper-sheet p-8 text-center font-mono text-xs uppercase text-[var(--ink-muted)]">
           Product not found.
         </div>
       </div>
@@ -175,16 +174,16 @@ export function ProductDetail() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/products"
-          className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+          className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-semibold uppercase text-[var(--ink)] underline underline-offset-4"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           Back to Products
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/products/${productId}/edit`}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 whitespace-nowrap"
+            className="paper-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] px-3.5 text-xs uppercase whitespace-nowrap"
           >
             <Pencil className="h-3.5 w-3.5" />
             Edit
@@ -192,7 +191,7 @@ export function ProductDetail() {
           <button
             type="button"
             onClick={() => setConfirmArchiveOpen(true)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white whitespace-nowrap"
+            className="paper-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] px-3.5 text-xs uppercase whitespace-nowrap"
           >
             {product.archived ? (
               <>
@@ -209,81 +208,90 @@ export function ProductDetail() {
         </div>
       </div>
 
-      {/* Product Overview */}
-      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0F172A]">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      {/* Product Stock Card */}
+      <section className="paper-sheet-raised p-3.5 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
               {product.category}
-              {product.archived ? ' · Archived' : ''}
+              {product.archived ? ' · ARCHIVED' : ''}
             </p>
-            <h1 className="mt-1 break-words text-2xl font-bold tracking-tight text-[#0F172A] dark:text-slate-100">
+            <h1 className="page-title mt-1 break-words text-[var(--ink)]">
               {product.name}
             </h1>
           </div>
-          <div className="text-left sm:text-right">
-            <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+          <div className="flex flex-col items-start gap-1 sm:items-end shrink-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
               In stock
             </p>
-            <p
-              className={`mt-0.5 font-mono text-2xl font-bold tabular-nums ${
-                out
-                  ? 'text-[#B91C1C] dark:text-red-400'
-                  : low
-                  ? 'text-[#B45309] dark:text-amber-400'
-                  : 'text-[#047857] dark:text-emerald-400'
-              }`}
-            >
-              {out ? 'Out of stock' : `${product.stock}`}
-            </p>
-            <p className="text-xs text-[#64748B] tabular-nums dark:text-slate-400">
-              Low-stock alert at {product.lowStockLevel}
+            <div className="flex items-center gap-2">
+              <span className="hero-money font-bold text-[var(--ink)]">
+                {product.stock}
+              </span>
+              {out ? (
+                <Stamp variant="solid" tilt="right" size="sm">
+                  OUT
+                </Stamp>
+              ) : low ? (
+                <Stamp variant="dashed" size="sm">
+                  LOW
+                </Stamp>
+              ) : (
+                <Stamp variant="outline" size="sm">
+                  OK
+                </Stamp>
+              )}
+            </div>
+            <p className="font-mono text-[10px] text-[var(--ink-muted)]">
+              ALERT ≤ {product.lowStockLevel}
             </p>
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#F1F5F9] pt-5 dark:border-slate-800 sm:grid-cols-3">
-          <div>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">Cost price</p>
-            <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#0F172A] dark:text-slate-100">
+        <TearLine className="my-4" />
+
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-3 sm:gap-4">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+              Cost price
+            </p>
+            <p className="mt-0.5 stat-money font-bold text-[var(--ink)]">
               {formatNairaExact(product.costKobo)}
             </p>
           </div>
-          <div>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">Selling price</p>
-            <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#0F172A] dark:text-slate-100">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+              Selling price
+            </p>
+            <p className="mt-0.5 stat-money font-bold text-[var(--ink)]">
               {formatNairaExact(product.priceKobo)}
             </p>
           </div>
-          <div>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">Profit per unit</p>
-            <p
-              className={`mt-1 font-mono text-base font-semibold tabular-nums ${
-                unitProfit < 0
-                  ? 'text-[#B91C1C] dark:text-red-400'
-                  : 'text-[#047857] dark:text-emerald-400'
-              }`}
-            >
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+              Profit/unit
+            </p>
+            <p className="mt-0.5 stat-money font-bold text-[var(--ink)]">
               {formatNairaExact(unitProfit)}
             </p>
           </div>
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-4 sm:gap-5 xl:grid-cols-12">
         {/* Restock / Correct Count */}
-        <section className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0F172A] lg:col-span-5">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+        <section className="paper-sheet min-w-0 p-3.5 sm:p-5 xl:col-span-5">
+          <div className="grid grid-cols-2 border-[1.5px] border-[var(--ink)]">
             <button
               type="button"
               onClick={() => {
                 setMode('restock');
                 setFormError(null);
               }}
-              className={`min-h-[38px] rounded-md px-3 text-xs font-medium whitespace-nowrap ${
+              className={`min-h-[42px] border-r border-[var(--ink)] px-3 font-mono text-xs uppercase whitespace-nowrap ${
                 mode === 'restock'
-                  ? 'bg-white text-[#0F172A] shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-[#475569] dark:text-slate-300'
+                  ? 'bg-[var(--ink)] font-bold text-[var(--paper)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--paper-alt)]'
               }`}
             >
               Restock
@@ -294,10 +302,10 @@ export function ProductDetail() {
                 setMode('adjust');
                 setFormError(null);
               }}
-              className={`min-h-[38px] rounded-md px-3 text-xs font-medium whitespace-nowrap ${
+              className={`min-h-[42px] px-3 font-mono text-xs uppercase whitespace-nowrap ${
                 mode === 'adjust'
-                  ? 'bg-white text-[#0F172A] shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-[#475569] dark:text-slate-300'
+                  ? 'bg-[var(--ink)] font-bold text-[var(--paper)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--paper-alt)]'
               }`}
             >
               Correct count
@@ -309,7 +317,7 @@ export function ProductDetail() {
               <div>
                 <label
                   htmlFor="restock-qty"
-                  className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
                   Quantity to add
                 </label>
@@ -322,13 +330,13 @@ export function ProductDetail() {
                   onChange={(e) => setRestockQty(e.target.value)}
                   placeholder="e.g. 24"
                   required
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="paper-input money mt-1.5 min-h-[44px] w-full px-3.5 text-base sm:text-sm"
                 />
               </div>
               <div>
                 <label
                   htmlFor="restock-cost"
-                  className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
                   Unit cost (₦, optional)
                 </label>
@@ -339,23 +347,23 @@ export function ProductDetail() {
                   value={restockCostInput}
                   onChange={(e) => setRestockCostInput(e.target.value)}
                   placeholder={`Current: ${koboToInputValue(product.costKobo) || '0'}`}
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="paper-input money mt-1.5 min-h-[44px] w-full px-3.5 text-base sm:text-sm"
                 />
                 {previewWeightedCost !== null && (
-                  <p className="mt-1.5 text-xs text-[#475569] tabular-nums dark:text-slate-300">
-                    New weighted-average cost:{' '}
-                    <span className="font-mono font-semibold text-[#0F172A] dark:text-white">
+                  <p className="mt-1.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                    New avg cost:{' '}
+                    <strong className="text-[var(--ink)]">
                       {formatNairaExact(previewWeightedCost)}
-                    </span>
+                    </strong>
                   </p>
                 )}
               </div>
               <div>
                 <label
                   htmlFor="restock-note"
-                  className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
-                  Supplier or note (optional)
+                  Supplier or note
                 </label>
                 <input
                   id="restock-note"
@@ -363,13 +371,13 @@ export function ProductDetail() {
                   value={restockNote}
                   onChange={(e) => setRestockNote(e.target.value)}
                   placeholder="e.g. Market purchase"
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="paper-input mt-1.5 min-h-[44px] w-full px-3.5 text-base sm:text-sm"
                 />
               </div>
               {formError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-[#B91C1C] dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
+                  className="flex items-start gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-3 py-2 text-xs font-semibold text-[var(--ink)]"
                 >
                   <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>{formError}</span>
@@ -378,7 +386,7 @@ export function ProductDetail() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[44px] w-full rounded-lg bg-[#065F46] px-4 py-2 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:opacity-60"
+                className="ink-btn min-h-[46px] w-full rounded-[2px] px-4 text-xs uppercase disabled:opacity-50"
               >
                 {submitting ? 'Saving…' : 'Add to stock'}
               </button>
@@ -388,7 +396,7 @@ export function ProductDetail() {
               <div>
                 <label
                   htmlFor="adjust-count"
-                  className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
                   Actual counted stock
                 </label>
@@ -401,13 +409,13 @@ export function ProductDetail() {
                   onChange={(e) => setAdjustCount(e.target.value)}
                   placeholder={`Current: ${product.stock}`}
                   required
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="paper-input money mt-1.5 min-h-[44px] w-full px-3.5 text-base sm:text-sm"
                 />
               </div>
               <div>
                 <label
                   htmlFor="adjust-reason"
-                  className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
                 >
                   Reason (required)
                 </label>
@@ -416,15 +424,15 @@ export function ProductDetail() {
                   type="text"
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
-                  placeholder="e.g. Damaged pack, expired, recount"
+                  placeholder="e.g. Damaged pack, recount"
                   required
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#065F46] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="paper-input mt-1.5 min-h-[44px] w-full px-3.5 text-base sm:text-sm"
                 />
               </div>
               {formError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-[#B91C1C] dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
+                  className="flex items-start gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-3 py-2 text-xs font-semibold text-[var(--ink)]"
                 >
                   <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>{formError}</span>
@@ -433,7 +441,7 @@ export function ProductDetail() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[44px] w-full rounded-lg bg-[#0F172A] px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 disabled:opacity-60"
+                className="ink-btn min-h-[46px] w-full rounded-[2px] px-4 text-xs uppercase disabled:opacity-50"
               >
                 {submitting ? 'Saving…' : 'Save correction'}
               </button>
@@ -441,51 +449,49 @@ export function ProductDetail() {
           )}
         </section>
 
-        {/* Stock Movement History */}
-        <section className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#0F172A] lg:col-span-7">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
+        {/* Stock Movement Ledger */}
+        <section className="paper-sheet min-w-0 p-3.5 sm:p-5 xl:col-span-7">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b-[1.5px] border-[var(--ink)]">
             <div className="min-w-0">
-              <h2 className="text-base font-semibold text-[#0F172A] dark:text-slate-100">
-                Movement history
+              <h2 className="font-mono text-sm font-bold uppercase tracking-[0.08em] text-[var(--ink)]">
+                Movement History
               </h2>
-              <span className="font-mono text-xs text-[#64748B] tabular-nums dark:text-slate-400">
-                Ledger total: {ledgerSum}
+              <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                LEDGER TOTAL: {ledgerSum}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setExcelOpen(true)}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] transition-colors duration-150 hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              className="paper-btn inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[2px] px-3 text-xs uppercase whitespace-nowrap"
             >
-              <FileSpreadsheet className="h-4 w-4 text-[#065F46] dark:text-emerald-400" />
+              <FileSpreadsheet className="h-3.5 w-3.5" />
               Export
             </button>
           </div>
 
           {movements.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#64748B] dark:text-slate-400">
+            <p className="py-8 text-center font-mono text-xs uppercase text-[var(--ink-muted)]">
               No stock movements recorded yet.
             </p>
           ) : (
-            <ul className="divide-y divide-[#F1F5F9] dark:divide-slate-800">
+            <ul className="divide-y divide-dotted divide-[var(--ink)]">
               {movements.map((m) => (
                 <li
                   key={m.id}
                   className="flex items-start justify-between gap-4 py-3.5"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="break-words text-sm font-medium text-[#0F172A] dark:text-slate-100">
+                    <p className="break-words text-sm font-semibold text-[var(--ink)]">
                       {m.reason}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
                       {formatDateTime(m.createdAt)}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 font-mono text-sm font-semibold tabular-nums ${
-                      m.change >= 0
-                        ? 'text-[#047857] dark:text-emerald-400'
-                        : 'text-[#B91C1C] dark:text-red-400'
+                    className={`shrink-0 money text-sm font-bold ${
+                      m.change >= 0 ? 'text-[var(--ink)]' : 'text-[var(--ink-muted)]'
                     }`}
                   >
                     {m.change > 0 ? `+${m.change}` : m.change}

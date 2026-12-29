@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { Stamp } from './PaperMarks';
 
 type ToastTone = 'success' | 'error';
 
@@ -35,26 +36,28 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           role="status"
           aria-live="polite"
         >
-          <div
-            className={`flex items-center gap-2.5 rounded-xl border bg-white px-3.5 py-2.5 text-sm font-medium shadow-lg dark:bg-slate-900 ${
-              toast.tone === 'error'
-                ? 'border-red-200 text-[#B91C1C] dark:border-red-900/70 dark:text-red-400'
-                : 'border-emerald-200 text-[#065F46] dark:border-emerald-900/70 dark:text-emerald-400'
-            }`}
-          >
+          <div className="paper-sheet-raised flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-medium text-[var(--ink)]">
             {toast.tone === 'error' ? (
-              <AlertCircle className="h-4 w-4 shrink-0" />
+              <Stamp variant="solid" size="xs">
+                <span className="flex items-center gap-1">
+                  <AlertCircle className="h-3 w-3" /> ERR
+                </span>
+              </Stamp>
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <Stamp variant="outline" size="xs">
+                <span className="flex items-center gap-1">
+                  <CheckCircle2 className="h-3 w-3" /> OK
+                </span>
+              </Stamp>
             )}
-            <span className="min-w-0 flex-1 break-words text-[#0F172A] dark:text-slate-100">
+            <span className="min-w-0 flex-1 break-words font-mono text-[11px] font-semibold text-[var(--ink)]">
               {toast.text}
             </span>
             <button
               type="button"
               onClick={() => setToast(null)}
               aria-label="Dismiss message"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:bg-slate-100 hover:text-[#0F172A] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)]"
             >
               <X className="h-4 w-4" />
             </button>

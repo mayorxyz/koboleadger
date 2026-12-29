@@ -1,35 +1,147 @@
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/500.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/700.css";
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "IBM Plex Mono", "Source Sans 3", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Source Sans 3", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Tactile Printed Receipt Paper Design Tokens — Strict Black & White */
 :root {
   color-scheme: light;
+  --desk: #efefef;
+  --paper: #fcfcfa;
+  --paper-pure: #ffffff;
+  --paper-alt: #f4f3ef;
+  --paper-tint: #eae9e3;
+  --paper-edge: #d8d6ce;
+  --ink: #141413;
+  --ink-soft: #2b2b29;
+  --ink-muted: #52514c;
+  --rule: #181816;
+  --rule-soft: #96948c;
+  --scrim: rgba(15, 15, 14, 0.56);
+  --shadow-rgb: 18, 17, 14;
+
+  /* 100% offline SVG cotton/thermal paper fiber grain */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  --desk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)' opacity='0.045'/%3E%3C/svg%3E");
+  --stamp-distress: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.34'/%3E%3C/svg%3E");
 }
 
 :root.dark {
   color-scheme: dark;
+  --desk: #090908;
+  --paper: #161615;
+  --paper-pure: #1c1c1a;
+  --paper-alt: #1f1f1d;
+  --paper-tint: #282825;
+  --paper-edge: #383834;
+  --ink: #f3f2ed;
+  --ink-soft: #deddd7;
+  --ink-muted: #aeada6;
+  --rule: #e8e7e1;
+  --rule-soft: #66655f;
+  --scrim: rgba(0, 0, 0, 0.78);
+  --shadow-rgb: 0, 0, 0;
+
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  --desk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)' opacity='0.05'/%3E%3C/svg%3E");
+  --stamp-distress: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 -1.6 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.34'/%3E%3C/svg%3E");
 }
 
 html,
 body {
   font-family: var(--font-sans);
+  background-color: var(--desk);
+  color: var(--ink);
   overflow-x: clip;
   max-width: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Prevent iOS Safari auto-zoom on focused form controls (< 16px triggers zoom) */
+/* Matte off-white textured desk surface so white paper slips visibly lift off */
+body {
+  background-image:
+    var(--desk-grain),
+    radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--paper-pure) 85%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, color-mix(in srgb, var(--ink) 5%, transparent) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Pressed-ink thermal typography */
+.money,
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-shadow: 0 0 0.35px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+/* Fluid scales so numbers and headings shrink gracefully from 260px up to PC */
+.hero-money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(1.25rem, 5.2vw, 2.15rem);
+  line-height: 1.08;
+  white-space: nowrap;
+  text-shadow: 0 0 0.35px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.stat-money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(0.95rem, 3vw, 1.2rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 0 0 0.35px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.page-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 3.2vw, 1.35rem);
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 0.4px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 2.2vw, 0.82rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.receipt-meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 2vw, 0.68rem);
+  line-height: 1.3;
+}
+
+.font-receipt,
+.ink-print {
+  font-family: var(--font-mono);
+  text-shadow: 0 0 0.45px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+h1,
+h2 {
+  text-shadow: 0 0 0.4px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+/* Prevent iOS Safari auto-zoom on focused inputs */
 @media (max-width: 767px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
@@ -38,46 +150,477 @@ body {
   }
 }
 
-/* Hide scrollbars visually while keeping touch, mouse wheel, and keyboard scrolling */
+/* Hide scrollbars visually while preserving scrolling */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Smooth focus rings for keyboard navigation */
+/* High-contrast monochrome keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #065f46;
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-.dark :focus-visible {
-  outline-color: #34d399;
-}
-
-/* Safe area helpers for notched phones and home indicators */
+/* Safe area helpers */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Smooth 180ms entrance for mobile bottom sheets and dialogs */
+/* Real bond paper sheet with fiber texture & overhead directional shadow */
+.paper-sheet {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0.025) 100%);
+  border: 1px solid color-mix(in srgb, var(--ink) 78%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--paper-pure) 85%, transparent),
+    0 1px 1px rgba(var(--shadow-rgb), 0.14),
+    0 3px 6px -2px rgba(var(--shadow-rgb), 0.12),
+    0 10px 22px -10px rgba(var(--shadow-rgb), 0.16);
+}
+
+:root.dark .paper-sheet {
+  background-image:
+    var(--paper-grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.18) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.6),
+    0 6px 14px -4px rgba(0, 0, 0, 0.55),
+    0 16px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Stacked pad of printed paper forms (subtle peeking sheets underneath + lifted corner shadow) */
+.paper-sheet-raised {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.35) 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.035) 100%);
+  border: 1.25px solid var(--ink);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--paper-pure) 90%, transparent),
+    2px 2px 0 0 var(--paper),
+    3px 3px 0 0 color-mix(in srgb, var(--ink) 45%, transparent),
+    0 6px 14px -4px rgba(var(--shadow-rgb), 0.2),
+    0 18px 34px -14px rgba(var(--shadow-rgb), 0.22);
+}
+
+:root.dark .paper-sheet-raised {
+  background-image:
+    var(--paper-grain),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.24) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    2px 2px 0 0 var(--paper-alt),
+    3px 3px 0 0 color-mix(in srgb, var(--ink) 42%, transparent),
+    0 8px 20px -4px rgba(0, 0, 0, 0.68),
+    0 22px 42px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* Smaller raised paper card / slip */
+.paper-sheet-sm {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(0, 0, 0, 0.025) 100%);
+  border: 1.25px solid var(--ink);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--paper-pure) 88%, transparent),
+    0 2px 4px -1px rgba(var(--shadow-rgb), 0.14),
+    0 8px 16px -8px rgba(var(--shadow-rgb), 0.18);
+}
+
+/* Subtle horizontal crease/fold line across physical paper */
+.paper-crease {
+  position: relative;
+}
+.paper-crease::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--shadow-rgb), 0.08) 12%,
+    rgba(var(--shadow-rgb), 0.11) 50%,
+    rgba(var(--shadow-rgb), 0.08) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+:root.dark .paper-crease::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 12%,
+    rgba(0, 0, 0, 0.58) 50%,
+    rgba(0, 0, 0, 0.45) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.06);
+}
+
+/* Dotted / dashed / double printed receipt rules */
+.dotted-rule {
+  border-top: 1.5px dotted var(--ink);
+}
+
+.dotted-rule-soft {
+  border-top: 1.5px dotted var(--rule-soft);
+}
+
+.dashed-rule {
+  border-top: 1.5px dashed var(--ink);
+}
+
+.double-rule {
+  border-top: 3px double var(--ink);
+}
+
+/* Genuine thermal receipt paper with sawtooth edges, roll curvature lighting & real alpha drop-shadow */
+.receipt-slip {
+  position: relative;
+  background-color: var(--paper-pure);
+  background-image:
+    var(--paper-grain),
+    /* subtle horizontal thermal roll sheen + fold lighting */
+    linear-gradient(
+      180deg,
+      rgba(var(--shadow-rgb), 0.045) 0%,
+      rgba(255, 255, 255, 0) 6%,
+      rgba(255, 255, 255, 0.25) 36%,
+      rgba(var(--shadow-rgb), 0.03) 48%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0) 58%,
+      rgba(var(--shadow-rgb), 0.03) 94%,
+      rgba(var(--shadow-rgb), 0.06) 100%
+    ),
+    /* very faint side-to-side curl shading */
+    linear-gradient(
+      90deg,
+      rgba(var(--shadow-rgb), 0.045) 0%,
+      rgba(255, 255, 255, 0) 6%,
+      rgba(255, 255, 255, 0) 94%,
+      rgba(var(--shadow-rgb), 0.045) 100%
+    );
+  border-left: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+  margin-top: 12px;
+  margin-bottom: 14px;
+  /* drop-shadow follows the actual sawtooth zig-zag cut edges! */
+  filter:
+    drop-shadow(0 1px 1px rgba(var(--shadow-rgb), 0.18))
+    drop-shadow(0 6px 10px rgba(var(--shadow-rgb), 0.14))
+    drop-shadow(0 18px 26px rgba(var(--shadow-rgb), 0.11));
+}
+
+:root.dark .receipt-slip {
+  background-color: var(--paper-pure);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(255, 255, 255, 0.025) 10%,
+      rgba(255, 255, 255, 0.04) 47%,
+      rgba(0, 0, 0, 0.25) 50%,
+      rgba(255, 255, 255, 0.015) 60%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  border-left: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+  filter:
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 12px 22px rgba(0, 0, 0, 0.6));
+}
+
+.receipt-slip::before,
+.receipt-slip::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 10px;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.receipt-slip::before {
+  top: -10px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--ink) 80%, transparent) 50%, color-mix(in srgb, var(--ink) 80%, transparent) 58%, var(--paper-pure) 58%),
+    linear-gradient(-135deg, transparent 50%, color-mix(in srgb, var(--ink) 80%, transparent) 50%, color-mix(in srgb, var(--ink) 80%, transparent) 58%, var(--paper-pure) 58%);
+  background-size: 16px 10px;
+  background-position: top left;
+}
+
+.receipt-slip::after {
+  bottom: -10px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, color-mix(in srgb, var(--ink) 80%, transparent) 50%, color-mix(in srgb, var(--ink) 80%, transparent) 58%, var(--paper-pure) 58%),
+    linear-gradient(-45deg, transparent 50%, color-mix(in srgb, var(--ink) 80%, transparent) 50%, color-mix(in srgb, var(--ink) 80%, transparent) 58%, var(--paper-pure) 58%);
+  background-size: 16px 10px;
+  background-position: bottom left;
+}
+
+/* Frosted matte cellophane tape tab pinning receipts to the counter */
+.tape-strip {
+  position: relative;
+  width: 86px;
+  height: 22px;
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(
+    90deg,
+    rgba(240, 238, 228, 0.55) 0%,
+    rgba(255, 255, 250, 0.78) 25%,
+    rgba(235, 233, 222, 0.65) 55%,
+    rgba(255, 255, 250, 0.75) 85%,
+    rgba(230, 228, 218, 0.52) 100%
+  );
+  border-top: 1px solid rgba(var(--shadow-rgb), 0.14);
+  border-bottom: 1px solid rgba(var(--shadow-rgb), 0.14);
+  box-shadow:
+    inset 0 0 6px rgba(255, 255, 255, 0.6),
+    0 2px 4px rgba(var(--shadow-rgb), 0.12);
+  transform: rotate(-1.5deg);
+  pointer-events: none;
+}
+
+:root.dark .tape-strip {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.22) 35%,
+    rgba(255, 255, 255, 0.12) 65%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Tactile monochrome inked buttons */
+.ink-btn {
+  background-color: var(--ink);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.1) 100%);
+  color: var(--paper-pure);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 4px rgba(var(--shadow-rgb), 0.24),
+    0 4px 10px -4px rgba(var(--shadow-rgb), 0.26);
+  transition: transform 90ms ease, background-color 120ms ease, box-shadow 90ms ease;
+}
+
+.ink-btn:hover:not(:disabled) {
+  background-color: var(--ink-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 6px rgba(var(--shadow-rgb), 0.26),
+    0 8px 16px -6px rgba(var(--shadow-rgb), 0.28);
+}
+
+.ink-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 2px rgba(var(--shadow-rgb), 0.22);
+}
+
+.paper-btn {
+  background-color: var(--paper-pure);
+  background-image: var(--paper-grain);
+  color: var(--ink);
+  border: 1.25px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--paper-pure) 95%, transparent),
+    0 1.5px 2px rgba(var(--shadow-rgb), 0.14),
+    0 3px 6px -3px rgba(var(--shadow-rgb), 0.14);
+  transition: transform 90ms ease, background-color 120ms ease, box-shadow 90ms ease;
+}
+
+.paper-btn:hover:not(:disabled) {
+  background-color: var(--paper-alt);
+  box-shadow:
+    0 2px 5px rgba(var(--shadow-rgb), 0.16),
+    0 5px 10px -4px rgba(var(--shadow-rgb), 0.16);
+}
+
+.paper-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 1px rgba(var(--shadow-rgb), 0.14);
+}
+
+/* Crisp printed form inputs with recessed paper well feel */
+.paper-input {
+  background-color: var(--paper-pure);
+  background-image: var(--paper-grain);
+  color: var(--ink);
+  border: 1.25px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: inset 0 1.5px 3px rgba(var(--shadow-rgb), 0.1);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.paper-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.paper-input:focus {
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgba(var(--shadow-rgb), 0.08),
+    2px 2px 0 0 var(--ink),
+    0 4px 10px -4px rgba(var(--shadow-rgb), 0.22);
+}
+
+/* Distressed real rubber ink stamps with fine dry-ink speckle */
+.stamp-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -4px;
+  padding: 0.35rem 0.55rem;
+  background-color: color-mix(in srgb, var(--paper-pure) 86%, transparent);
+  background-image: var(--stamp-distress);
+  color: var(--ink);
+  text-shadow: 0 0 0.5px color-mix(in srgb, var(--ink) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper-pure) 45%, transparent);
+}
+
+.stamp-box-solid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  border: 1.5px solid var(--ink);
+  padding: 0.25rem 0.45rem;
+  background-color: var(--ink);
+  background-image: var(--stamp-distress);
+  color: var(--paper-pure);
+}
+
+.stamp-box-dashed {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  border: 1.5px dashed var(--ink);
+  padding: 0.25rem 0.45rem;
+  background-color: var(--paper-pure);
+  background-image: var(--stamp-distress);
+  color: var(--ink);
+}
+
+/* Thermal receipt barcode decoration */
+.receipt-barcode {
+  height: 30px;
+  width: 100%;
+  max-width: 190px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.92;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0px,
+    var(--ink) 2px,
+    transparent 2px,
+    transparent 4px,
+    var(--ink) 4px,
+    var(--ink) 5px,
+    transparent 5px,
+    transparent 8px,
+    var(--ink) 8px,
+    var(--ink) 11px,
+    transparent 11px,
+    transparent 13px,
+    var(--ink) 13px,
+    var(--ink) 14px,
+    transparent 14px,
+    transparent 17px,
+    var(--ink) 17px,
+    var(--ink) 20px,
+    transparent 20px,
+    transparent 22px
+  );
+}
+
+/* Subtle diagonal ink hatching for voided slips & out-of-stock tiles */
+.hatch-bg {
+  background-image:
+    var(--paper-grain),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      color-mix(in srgb, var(--ink) 7%, transparent) 5px,
+      color-mix(in srgb, var(--ink) 7%, transparent) 6.5px
+    );
+}
+
+/* Subtle ruled ledger lines feel on product/note pads */
+.paper-sidebar {
+  background-color: var(--paper);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.03) 100%);
+  border-right: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+  box-shadow:
+    3px 0 10px -4px rgba(var(--shadow-rgb), 0.14),
+    8px 0 24px -10px rgba(var(--shadow-rgb), 0.12);
+}
+
+:root.dark .paper-sidebar {
+  background-image:
+    var(--paper-grain),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0%, rgba(0, 0, 0, 0.35) 100%);
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.65);
+}
+
+/* Motion only to confirm actions */
 @keyframes sheetSlideUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -86,14 +629,48 @@ body {
 }
 
 .sheet-enter {
-  animation: sheetSlideUp 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheetSlideUp 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Receipt & restock print stylesheet */
+.pressable {
+  transition: transform 90ms ease, background-color 120ms ease, color 120ms ease, box-shadow 90ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@keyframes popPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.pop-in {
+  animation: popPulse 170ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeLift {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-lift {
+  animation: fadeLift 150ms ease-out both;
+}
+
+/* Print stylesheet — pure black ink on real thermal receipt paper */
 @media print {
   html,
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
   }
 
@@ -106,13 +683,21 @@ body {
   }
 
   .print-receipt {
-    border: none !important;
+    border: 1px solid #000000 !important;
     box-shadow: none !important;
-    padding: 0 !important;
+    filter: none !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    padding: 12px !important;
     margin: 0 auto !important;
     max-width: 80mm !important;
-    background: #ffffff !important;
     color: #000000 !important;
+  }
+
+  .receipt-slip::before,
+  .receipt-slip::after,
+  .tape-strip {
+    display: none !important;
   }
 }
 

@@ -21,36 +21,38 @@ export function EmptyState({
   secondaryAction,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-6 py-12 text-center dark:border-slate-800 dark:bg-[#0F172A]">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-[#475569] dark:bg-slate-800 dark:text-slate-300">
+    <div className="paper-sheet flex flex-col items-center justify-center border-dashed px-4 py-8 text-center sm:px-6 sm:py-10">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center border-[1.5px] border-[var(--ink)] bg-[var(--paper-alt)] text-[var(--ink)]">
         {icon}
       </div>
-      <h2 className="text-base font-semibold text-[#0F172A] dark:text-slate-100">
+      <h2 className="font-mono text-sm font-bold uppercase tracking-[0.08em] text-[var(--ink)]">
         {title}
       </h2>
-      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[#64748B] dark:text-slate-400">
+      <p className="mt-2 max-w-sm text-xs leading-relaxed text-[var(--ink-muted)]">
         {description}
       </p>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        {actionLabel && actionTo && (
-          <Link
-            to={actionTo}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors whitespace-nowrap shrink-0"
-          >
-            {actionLabel}
-          </Link>
-        )}
-        {actionLabel && !actionTo && onAction && (
-          <button
-            type="button"
-            onClick={onAction}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors whitespace-nowrap shrink-0"
-          >
-            {actionLabel}
-          </button>
-        )}
-        {secondaryAction}
-      </div>
+      {(actionLabel || secondaryAction) && (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          {actionLabel && actionTo && (
+            <Link
+              to={actionTo}
+              className="ink-btn inline-flex min-h-[44px] items-center justify-center rounded-[2px] px-5 text-xs uppercase whitespace-nowrap shrink-0"
+            >
+              {actionLabel}
+            </Link>
+          )}
+          {actionLabel && !actionTo && onAction && (
+            <button
+              type="button"
+              onClick={onAction}
+              className="ink-btn inline-flex min-h-[44px] items-center justify-center rounded-[2px] px-5 text-xs uppercase whitespace-nowrap shrink-0"
+            >
+              {actionLabel}
+            </button>
+          )}
+          {secondaryAction}
+        </div>
+      )}
     </div>
   );
 }

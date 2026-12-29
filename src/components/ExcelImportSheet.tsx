@@ -26,6 +26,7 @@ import {
 } from '../services/excelExport';
 import { formatNairaExact } from '../services/money';
 import { useToast } from './Toast';
+import { Stamp } from './PaperMarks';
 
 interface ExcelImportSheetProps {
   open: boolean;
@@ -176,7 +177,7 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="excel-import-title"
@@ -184,22 +185,21 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
         if (e.target === e.currentTarget && !isLocked) onClose();
       }}
     >
-      <div className="sheet-enter flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-white shadow-xl sm:rounded-xl dark:border-[#334155] dark:bg-[#0F172A]">
-        {/* Header */}
-        <div className="shrink-0 px-5 pt-3 pb-3 sm:px-6 sm:pt-5 border-b border-[#F1F5F9] dark:border-slate-800">
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-300 sm:hidden dark:bg-slate-600" />
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <FileSpreadsheet className="h-5 w-5 shrink-0 text-[#065F46] dark:text-emerald-400" />
+      <div className="sheet-enter paper-sheet-raised flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden border-b-0 sm:border-b-[1.5px]">
+        <div className="shrink-0 border-b-[1.5px] border-dotted border-[var(--ink)] px-3.5 pt-3 pb-2.5 sm:px-5 sm:pt-4">
+          <div className="mx-auto mb-3 h-1 w-10 bg-[var(--ink)] sm:hidden" />
+          <div className="flex items-start justify-between gap-2.5">
+            <div className="flex min-w-0 items-center gap-2">
+              <FileSpreadsheet className="h-4 w-4 shrink-0 text-[var(--ink)] sm:h-5 sm:w-5" />
               <div className="min-w-0">
                 <h2
                   id="excel-import-title"
-                  className="truncate text-base font-semibold text-[#0F172A] sm:text-lg dark:text-slate-100"
+                  className="break-words font-mono text-xs font-bold uppercase tracking-[0.05em] text-[var(--ink)] sm:text-sm"
                 >
-                  Import products from Excel
+                  Import Products (Excel)
                 </h2>
-                <p className="text-xs text-[#64748B] dark:text-slate-400">
-                  Works offline · .xlsx files only
+                <p className="font-mono text-[10px] text-[var(--ink-muted)] sm:text-[11px]">
+                  Offline · .xlsx files only
                 </p>
               </div>
             </div>
@@ -208,42 +208,41 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
               onClick={onClose}
               disabled={isLocked}
               aria-label="Close import dialog"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-slate-100 hover:text-[#0F172A] disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="paper-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] disabled:opacity-40"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Body */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:px-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 py-3.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-5">
           {step === 'upload' && (
             <div className="space-y-4">
-              <p className="text-xs leading-relaxed text-[#475569] sm:text-sm dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-[var(--ink-soft)] sm:text-sm">
                 Add many items at once instead of typing each one. Start with our sample
-                template, or upload a Products Excel sheet you exported from this app.
+                template, or upload a Products sheet exported from this app.
               </p>
 
-              {/* Step 1: Template */}
-              <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/40">
-                <p className="text-xs font-semibold text-[#0F172A] dark:text-slate-100">
-                  1. Need a starting sheet?
+              <div className="paper-sheet bg-[var(--paper-alt)] p-4">
+                <p className="font-mono text-xs font-bold uppercase text-[var(--ink)]">
+                  01. Need a starting sheet?
                 </p>
-                <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
-                  Columns: <span className="font-medium text-[#334155] dark:text-slate-200">Product</span>, Category, Cost (₦),{' '}
-                  <span className="font-medium text-[#334155] dark:text-slate-200">Price (₦)</span>, Stock, Low-Stock Level.
+                <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                  Columns: <strong className="text-[var(--ink)]">Product</strong>, Category,
+                  Cost (₦), <strong className="text-[var(--ink)]">Price (₦)</strong>, Stock,
+                  Low-Stock Level.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={handleDownloadTemplate}
                     disabled={templateBusy}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] transition-colors hover:bg-slate-50 disabled:opacity-60 whitespace-nowrap sm:text-sm dark:border-slate-700 dark:bg-[#0F172A] dark:text-slate-100 dark:hover:bg-slate-800"
+                    className="paper-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-4 text-xs uppercase disabled:opacity-50 whitespace-nowrap"
                   >
                     {templateBusy ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
-                      <Download className="h-4 w-4 text-[#065F46] dark:text-emerald-400" />
+                      <Download className="h-3.5 w-3.5" />
                     )}
                     Download template (.xlsx)
                   </button>
@@ -251,32 +250,31 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                     <button
                       type="button"
                       onClick={handleShareTemplate}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] transition-colors hover:bg-slate-50 whitespace-nowrap sm:text-sm dark:border-slate-700 dark:bg-[#0F172A] dark:text-slate-100"
+                      className="paper-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-3.5 text-xs uppercase whitespace-nowrap"
                     >
-                      <Share2 className="h-4 w-4" />
+                      <Share2 className="h-3.5 w-3.5" />
                       Share
                     </button>
                   )}
                 </div>
               </div>
 
-              {/* Step 2: File picker */}
               <div>
-                <p className="mb-2 text-xs font-semibold text-[#0F172A] dark:text-slate-100">
-                  2. Choose your filled Excel file
+                <p className="mb-2 font-mono text-xs font-bold uppercase text-[var(--ink)]">
+                  02. Choose your filled Excel file
                 </p>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex min-h-[116px] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#CBD5E1] bg-white px-4 py-6 text-center transition-colors hover:border-[#065F46] hover:bg-[#ECFDF5]/40 dark:border-slate-700 dark:bg-[#0F172A] dark:hover:border-emerald-500 dark:hover:bg-emerald-950/20"
+                  className="flex min-h-[116px] w-full flex-col items-center justify-center gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper)] px-4 py-6 text-center transition-colors hover:bg-[var(--paper-alt)]"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ECFDF5] text-[#065F46] dark:bg-emerald-950/70 dark:text-emerald-400">
-                    <Upload className="h-5 w-5" />
+                  <span className="flex h-10 w-10 items-center justify-center border-[1.5px] border-[var(--ink)] bg-[var(--paper-alt)] text-[var(--ink)]">
+                    <Upload className="h-4 w-4" />
                   </span>
-                  <span className="text-sm font-semibold text-[#0F172A] dark:text-slate-100">
+                  <span className="font-mono text-xs font-bold uppercase text-[var(--ink)]">
                     Tap to choose .xlsx file
                   </span>
-                  <span className="text-xs text-[#64748B] dark:text-slate-400">
+                  <span className="text-xs text-[var(--ink-muted)]">
                     You will review every row before anything is saved
                   </span>
                 </button>
@@ -292,7 +290,7 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
               {parseError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs font-medium text-[#B91C1C] dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
+                  className="flex items-start gap-2.5 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] p-3.5 text-xs font-semibold text-[var(--ink)]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="break-words">{parseError}</span>
@@ -302,8 +300,8 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
           )}
 
           {(step === 'parsing' || step === 'importing') && (
-            <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-5 text-sm text-[#334155] dark:bg-slate-800/70 dark:text-slate-200">
-              <Loader2 className="h-5 w-5 shrink-0 animate-spin text-[#065F46] dark:text-emerald-400" />
+            <div className="flex items-center gap-3 border border-dashed border-[var(--ink)] bg-[var(--paper-alt)] p-5 font-mono text-xs text-[var(--ink)]">
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
               <span>
                 {step === 'parsing'
                   ? `Reading ${filename || 'Excel file'}…`
@@ -314,13 +312,12 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
 
           {step === 'preview' && parsed && (
             <div className="space-y-4">
-              {/* File info */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate font-mono text-xs font-medium text-[#0F172A] dark:text-slate-100">
+                  <p className="truncate font-mono text-xs font-bold text-[var(--ink)]">
                     {filename}
                   </p>
-                  <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                  <p className="font-mono text-[11px] text-[var(--ink-muted)]">
                     Sheet: {parsed.sheetName}
                     {parsed.ignoredRowsCount > 0
                       ? ` · Ignored ${parsed.ignoredRowsCount} summary row(s)`
@@ -330,82 +327,87 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                 <button
                   type="button"
                   onClick={resetToUpload}
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3 text-xs font-medium text-[#475569] hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="paper-btn inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[2px] px-3 text-[11px] uppercase"
                 >
-                  <RefreshCw className="h-3.5 w-3.5" />
+                  <RefreshCw className="h-3 w-3" />
                   Change file
                 </button>
               </div>
 
-              {/* Counts strip */}
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-lg border border-emerald-200 bg-[#ECFDF5] px-2 py-2.5 dark:border-emerald-900/60 dark:bg-emerald-950/40">
-                  <p className="font-mono text-base font-bold tabular-nums text-[#065F46] dark:text-emerald-300">
+              <div className="grid grid-cols-3 border-[1.5px] border-[var(--ink)] text-center">
+                <div className="min-w-0 border-r border-[var(--ink)] bg-[var(--paper)] px-1.5 py-2">
+                  <p className="stat-money font-bold text-[var(--ink)]">
                     {parsed.newCount}
                   </p>
-                  <p className="text-[11px] font-medium text-[#047857] dark:text-emerald-400">
+                  <p className="font-mono text-[9px] uppercase text-[var(--ink-muted)] sm:text-[10px]">
                     New
                   </p>
                 </div>
-                <div className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-2.5 dark:border-amber-900/60 dark:bg-amber-950/40">
-                  <p className="font-mono text-base font-bold tabular-nums text-[#B45309] dark:text-amber-300">
+                <div className="min-w-0 border-r border-[var(--ink)] bg-[var(--paper-alt)] px-1.5 py-2">
+                  <p className="stat-money font-bold text-[var(--ink)]">
                     {parsed.existingCount}
                   </p>
-                  <p className="text-[11px] font-medium text-[#92400E] dark:text-amber-400">
-                    Already in shop
+                  <p className="font-mono text-[9px] uppercase text-[var(--ink-muted)] sm:text-[10px]">
+                    Existing
                   </p>
                 </div>
-                <div className="rounded-lg border border-red-200 bg-red-50 px-2 py-2.5 dark:border-red-900/60 dark:bg-red-950/40">
-                  <p className="font-mono text-base font-bold tabular-nums text-[#B91C1C] dark:text-red-300">
+                <div className="hatch-bg min-w-0 px-1.5 py-2">
+                  <p className="stat-money font-bold text-[var(--ink)]">
                     {parsed.errorCount + parsed.duplicateInFileCount}
                   </p>
-                  <p className="text-[11px] font-medium text-[#991B1B] dark:text-red-400">
-                    Skipped / Error
+                  <p className="font-mono text-[9px] uppercase text-[var(--ink-muted)] sm:text-[10px]">
+                    Err/Dup
                   </p>
                 </div>
               </div>
 
-              {/* Existing products policy */}
               {parsed.existingCount > 0 && (
-                <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
-                  <p className="text-xs font-semibold text-[#0F172A] dark:text-slate-100">
-                    For the {parsed.existingCount} product(s) already in your shop:
+                <div className="space-y-2 border-[1.5px] border-dotted border-[var(--ink)] bg-[var(--paper-alt)] p-3.5">
+                  <p className="font-mono text-[11px] font-bold uppercase text-[var(--ink)]">
+                    For the {parsed.existingCount} existing product(s):
                   </p>
                   <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
                     <button
                       type="button"
                       onClick={() => setDuplicateMode('skip')}
-                      className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                      className={`min-h-[44px] border-[1.5px] border-[var(--ink)] px-3 py-2 text-left text-xs ${
                         duplicateMode === 'skip'
-                          ? 'border-[#065F46] bg-[#ECFDF5] text-[#065F46] dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200'
-                          : 'border-[#E2E8F0] bg-white text-[#475569] dark:border-slate-700 dark:bg-[#0F172A] dark:text-slate-300'
+                          ? 'bg-[var(--ink)] text-[var(--paper)]'
+                          : 'bg-[var(--paper)] text-[var(--ink)]'
                       }`}
                     >
-                      <span className="block font-semibold">Skip existing</span>
-                      <span className="text-[11px] opacity-80">Keep current stock & price</span>
+                      <span className="block font-mono font-bold uppercase">
+                        Skip existing
+                      </span>
+                      <span className="text-[11px] opacity-80">
+                        Keep current stock &amp; price
+                      </span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setDuplicateMode('update')}
-                      className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                      className={`min-h-[44px] border-[1.5px] border-[var(--ink)] px-3 py-2 text-left text-xs ${
                         duplicateMode === 'update'
-                          ? 'border-[#065F46] bg-[#ECFDF5] text-[#065F46] dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200'
-                          : 'border-[#E2E8F0] bg-white text-[#475569] dark:border-slate-700 dark:bg-[#0F172A] dark:text-slate-300'
+                          ? 'bg-[var(--ink)] text-[var(--paper)]'
+                          : 'bg-[var(--paper)] text-[var(--ink)]'
                       }`}
                     >
-                      <span className="block font-semibold">Update & add stock</span>
-                      <span className="text-[11px] opacity-80">Weighted-average cost</span>
+                      <span className="block font-mono font-bold uppercase">
+                        Update &amp; add stock
+                      </span>
+                      <span className="text-[11px] opacity-80">
+                        Weighted-average cost
+                      </span>
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Preview filter */}
-              <div className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+              <div className="no-scrollbar flex items-center overflow-x-auto border-[1.5px] border-[var(--ink)] bg-[var(--paper)]">
                 {(
                   [
                     ['all', `All (${parsed.rows.length})`],
-                    ['ready', `Will import (${importableCount})`],
+                    ['ready', `Import (${importableCount})`],
                     [
                       'issues',
                       `Issues (${
@@ -418,10 +420,10 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                     key={key}
                     type="button"
                     onClick={() => setPreviewFilter(key)}
-                    className={`min-h-[38px] flex-1 rounded-md px-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                    className={`min-h-[40px] flex-1 border-r border-[var(--ink)] px-2.5 font-mono text-[11px] uppercase whitespace-nowrap last:border-r-0 ${
                       previewFilter === key
-                        ? 'bg-white text-[#0F172A] shadow-sm dark:bg-slate-700 dark:text-white'
-                        : 'text-[#475569] dark:text-slate-300'
+                        ? 'bg-[var(--ink)] font-bold text-[var(--paper)]'
+                        : 'text-[var(--ink)]'
                     }`}
                   >
                     {label}
@@ -429,62 +431,55 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                 ))}
               </div>
 
-              {/* Row list (stacked cards for mobile) */}
-              <ul className="max-h-60 divide-y divide-[#F1F5F9] overflow-y-auto overscroll-contain rounded-xl border border-[#E2E8F0] bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0F172A]">
+              <ul className="paper-sheet max-h-60 divide-y divide-dotted divide-[var(--ink)] overflow-y-auto overscroll-contain">
                 {filteredRows.length === 0 ? (
-                  <li className="px-4 py-6 text-center text-xs text-[#64748B] dark:text-slate-400">
+                  <li className="px-4 py-6 text-center font-mono text-xs uppercase text-[var(--ink-muted)]">
                     No rows in this filter.
                   </li>
                 ) : (
                   filteredRows.slice(0, 150).map((row) => {
-                    const badge =
+                    const stampVariant =
                       row.status === 'new'
-                        ? {
-                            label: 'New',
-                            cls: 'bg-[#ECFDF5] text-[#065F46] dark:bg-emerald-950/60 dark:text-emerald-300',
-                          }
+                        ? 'outline'
                         : row.status === 'existing'
-                        ? {
-                            label: duplicateMode === 'update' ? 'Update' : 'Skip',
-                            cls: 'bg-amber-50 text-[#B45309] dark:bg-amber-950/50 dark:text-amber-300',
-                          }
+                        ? 'dashed'
+                        : 'solid';
+                    const stampLabel =
+                      row.status === 'new'
+                        ? 'NEW'
+                        : row.status === 'existing'
+                        ? duplicateMode === 'update'
+                          ? 'UPDATE'
+                          : 'SKIP'
                         : row.status === 'duplicate_in_file'
-                        ? {
-                            label: 'Duplicate',
-                            cls: 'bg-slate-100 text-[#475569] dark:bg-slate-800 dark:text-slate-300',
-                          }
-                        : {
-                            label: 'Error',
-                            cls: 'bg-red-50 text-[#B91C1C] dark:bg-red-950/50 dark:text-red-300',
-                          };
+                        ? 'DUP'
+                        : 'ERROR';
                     return (
                       <li key={row.rowNumber} className="space-y-1 px-3.5 py-2.5">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="min-w-0 break-words text-xs font-semibold text-[#0F172A] dark:text-slate-100">
-                            <span className="mr-1.5 font-mono text-[11px] font-normal text-[#94A3B8]">
+                          <p className="min-w-0 break-words text-xs font-semibold text-[var(--ink)]">
+                            <span className="mr-1.5 font-mono text-[11px] font-normal text-[var(--ink-muted)]">
                               #{row.rowNumber}
                             </span>
                             {row.name}
                           </p>
-                          <span
-                            className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ${badge.cls}`}
-                          >
-                            {badge.label}
-                          </span>
+                          <Stamp variant={stampVariant}>{stampLabel}</Stamp>
                         </div>
                         {row.status === 'error' ? (
-                          <p className="text-[11px] text-[#B91C1C] dark:text-red-300">
+                          <p className="font-mono text-[11px] text-[var(--ink)]">
                             {row.error}
                           </p>
                         ) : row.status === 'duplicate_in_file' ? (
-                          <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                          <p className="text-[11px] text-[var(--ink-muted)]">
                             Repeated name in this file — only the first row is used.
                           </p>
                         ) : (
-                          <p className="font-mono text-[11px] tabular-nums text-[#64748B] dark:text-slate-400">
-                            {row.category} · Cost {formatNairaExact(row.costKobo)} → Price{' '}
+                          <p className="money text-[11px] text-[var(--ink-muted)]">
+                            {row.category} · Cost {formatNairaExact(row.costKobo)} →{' '}
                             {formatNairaExact(row.priceKobo)} · Qty {row.stock}
-                            {row.status === 'existing' && duplicateMode === 'update' && row.existingStock !== undefined
+                            {row.status === 'existing' &&
+                            duplicateMode === 'update' &&
+                            row.existingStock !== undefined
                               ? ` (adds to ${row.existingStock})`
                               : ''}
                           </p>
@@ -494,8 +489,8 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                   })
                 )}
                 {filteredRows.length > 150 && (
-                  <li className="px-4 py-2.5 text-center text-[11px] text-[#64748B] dark:text-slate-400">
-                    Showing first 150 of {filteredRows.length} rows — all valid rows will be imported.
+                  <li className="px-4 py-2.5 text-center font-mono text-[11px] text-[var(--ink-muted)]">
+                    Showing first 150 of {filteredRows.length} rows — all valid rows import.
                   </li>
                 )}
               </ul>
@@ -504,12 +499,17 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
 
           {step === 'done' && result && (
             <div className="space-y-4">
-              <div className="space-y-1.5 rounded-xl border border-emerald-200 bg-[#ECFDF5] p-4 dark:border-emerald-900/60 dark:bg-emerald-950/40">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#065F46] dark:text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>Import complete</span>
+              <div className="space-y-2 border-[1.5px] border-[var(--ink)] bg-[var(--paper-alt)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-[var(--ink)]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    Import complete
+                  </span>
+                  <Stamp variant="outline" tilt="right">
+                    DONE
+                  </Stamp>
                 </div>
-                <p className="text-xs leading-relaxed text-[#334155] tabular-nums dark:text-slate-200">
+                <p className="text-xs leading-relaxed text-[var(--ink-soft)] tabular-nums">
                   Added <strong>{result.addedCount}</strong> new product(s)
                   {result.updatedCount > 0 ? (
                     <>
@@ -528,14 +528,14 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                 <button
                   type="button"
                   onClick={resetToUpload}
-                  className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="paper-btn min-h-[44px] rounded-[2px] px-4 text-xs uppercase"
                 >
-                  Import another file
+                  Import another
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[44px] rounded-lg bg-[#065F46] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#047857] dark:bg-emerald-600"
+                  className="ink-btn min-h-[44px] rounded-[2px] px-5 text-xs uppercase"
                 >
                   Done
                 </button>
@@ -544,14 +544,13 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
           )}
         </div>
 
-        {/* Sticky Footer for Preview Step */}
         {step === 'preview' && parsed && (
-          <div className="shrink-0 border-t border-[#E2E8F0] bg-white px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6 dark:border-slate-800 dark:bg-[#0F172A]">
+          <div className="shrink-0 border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#334155] transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="paper-btn min-h-[44px] rounded-[2px] px-4 text-xs uppercase"
               >
                 Cancel
               </button>
@@ -559,7 +558,7 @@ export function ExcelImportSheet({ open, onClose }: ExcelImportSheetProps) {
                 type="button"
                 onClick={handleConfirmImport}
                 disabled={importableCount === 0}
-                className="min-h-[44px] rounded-lg bg-[#065F46] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#047857] disabled:opacity-50 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className="ink-btn min-h-[44px] rounded-[2px] px-5 text-xs uppercase disabled:opacity-45"
               >
                 {importableCount === 0
                   ? 'Nothing to import'

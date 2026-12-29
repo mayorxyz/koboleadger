@@ -19,6 +19,7 @@ import {
 } from '../services/excelExport';
 import { getLocalDateKey } from '../services/dates';
 import { useToast } from './Toast';
+import { Stamp } from './PaperMarks';
 
 interface ExcelExportModalProps {
   open: boolean;
@@ -125,7 +126,7 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="excel-export-title"
@@ -135,16 +136,16 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
     >
       <form
         onSubmit={handleBuild}
-        className="sheet-enter max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl border border-[#E2E8F0] bg-white px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-xl sm:rounded-xl sm:p-6 dark:border-slate-700 dark:bg-[#0F172A]"
+        className="sheet-enter paper-sheet-raised max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain border-b-0 px-3.5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:border-b-[1.5px] sm:p-5"
       >
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-300 sm:hidden dark:bg-slate-600" />
+        <div className="mx-auto mb-3 h-1 w-10 bg-[var(--ink)] sm:hidden" />
 
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <FileSpreadsheet className="h-5 w-5 shrink-0 text-[#065F46] dark:text-emerald-400" />
+        <div className="flex items-start justify-between gap-2.5 pb-2.5 border-b-[1.5px] border-dotted border-[var(--ink)]">
+          <div className="flex min-w-0 items-center gap-2">
+            <FileSpreadsheet className="h-4 w-4 shrink-0 text-[var(--ink)] sm:h-5 sm:w-5" />
             <h2
               id="excel-export-title"
-              className="truncate text-base font-semibold text-[#0F172A] sm:text-lg dark:text-slate-100"
+              className="min-w-0 break-words font-mono text-xs font-bold uppercase tracking-[0.05em] text-[var(--ink)] sm:text-sm"
             >
               Export to Excel
             </h2>
@@ -154,20 +155,18 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
             onClick={onClose}
             disabled={exporting}
             aria-label="Close dialog"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-slate-100 hover:text-[#0F172A] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="paper-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-2 text-xs leading-relaxed text-[#64748B] dark:text-slate-400">
+        <p className="mt-3 text-xs leading-relaxed text-[var(--ink-muted)]">
           Creates an offline <span className="font-mono">.xlsx</span> workbook for{' '}
-          <span className="font-medium text-[#0F172A] dark:text-slate-200">{shopName}</span>{' '}
-          with Summary (charts), Sales, Sale Items, Products, Restock, and Expenses. Works
-          in Excel, Google Sheets, and WPS Office.
+          <strong className="text-[var(--ink)]">{shopName}</strong> with Summary (charts),
+          Sales, Sale Items, Products, Restock, and Expenses.
         </p>
 
-        {/* Quick Date Presets */}
         <div className="mt-4 flex flex-wrap gap-2">
           {[
             { label: 'Last 7 days', start: getDaysAgoKey(6), end: todayKey },
@@ -183,7 +182,7 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
                 setPrepared(null);
                 setErrorMsg(null);
               }}
-              className="min-h-[40px] rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0F172A] whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+              className="paper-btn min-h-[40px] rounded-[2px] px-3 text-[11px] uppercase whitespace-nowrap"
             >
               {preset.label}
             </button>
@@ -194,7 +193,7 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
           <div className="min-w-0">
             <label
               htmlFor="excel-start-date"
-              className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+              className="font-mono block text-[11px] font-bold uppercase text-[var(--ink)]"
             >
               Start date
             </label>
@@ -209,13 +208,13 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
                 setErrorMsg(null);
               }}
               required
-              className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-3 text-base text-[#0F172A] focus:border-[#065F46] focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="paper-input mt-1 min-h-[44px] w-full min-w-0 px-3 font-mono text-base sm:text-xs"
             />
           </div>
           <div className="min-w-0">
             <label
               htmlFor="excel-end-date"
-              className="block text-xs font-medium text-[#475569] dark:text-slate-300"
+              className="font-mono block text-[11px] font-bold uppercase text-[var(--ink)]"
             >
               End date
             </label>
@@ -230,35 +229,37 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
                 setErrorMsg(null);
               }}
               required
-              className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-3 text-base text-[#0F172A] focus:border-[#065F46] focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="paper-input mt-1 min-h-[44px] w-full min-w-0 px-3 font-mono text-base sm:text-xs"
             />
           </div>
         </div>
 
-        <p className="mt-3 break-all rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-[#475569] dark:bg-slate-800/80 dark:text-slate-300">
+        <p className="mt-3 break-all border border-dotted border-[var(--ink)] bg-[var(--paper-alt)] px-3 py-2 font-mono text-[11px] text-[var(--ink)]">
           {filenamePreview}
         </p>
 
         {exporting && progress && (
-          <div className="mt-3 flex items-center gap-2.5 rounded-lg bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-[#334155] dark:bg-slate-800/70 dark:text-slate-200">
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#065F46] dark:text-emerald-400" />
+          <div className="mt-3 flex items-center gap-2.5 border border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-3.5 py-2.5 font-mono text-xs text-[var(--ink)]">
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
             <span>{progress}</span>
           </div>
         )}
 
         {prepared && !exporting && (
-          <div className="mt-3 space-y-1.5 rounded-lg border border-emerald-200 bg-[#ECFDF5] p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/40">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#065F46] dark:text-emerald-300">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>
-                Ready offline · {(prepared.blob.size / 1024).toFixed(0)} KB ·{' '}
-                {prepared.sheetCount} sheets
+          <div className="mt-3 space-y-1.5 border-[1.5px] border-[var(--ink)] bg-[var(--paper-alt)] p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-[var(--ink)]">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                Ready offline
               </span>
+              <Stamp variant="outline" size="xs">
+                {(prepared.blob.size / 1024).toFixed(0)} KB · {prepared.sheetCount} SH
+              </Stamp>
             </div>
             {prepared.isEmpty && (
-              <p className="text-xs font-medium text-[#B45309] dark:text-amber-300">
-                No sales or expenses were recorded in this range — headers and current stock
-                are still included.
+              <p className="text-xs text-[var(--ink-muted)]">
+                No sales or expenses were recorded in this range — headers and current
+                stock are still included.
               </p>
             )}
           </div>
@@ -267,30 +268,30 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
         {errorMsg && (
           <div
             role="alert"
-            className="mt-3 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
+            className="mt-3 flex items-start gap-2 border-[1.5px] border-dashed border-[var(--ink)] bg-[var(--paper-alt)] px-3 py-2.5 text-xs font-semibold text-[var(--ink)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="break-words">{errorMsg}</span>
           </div>
         )}
 
-        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+        <div className="dotted-rule mt-5 pt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           {!prepared ? (
             <>
               <button
                 type="button"
                 onClick={onClose}
                 disabled={exporting}
-                className="min-h-[44px] rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#334155] transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="paper-btn min-h-[44px] rounded-[2px] px-4 text-xs uppercase whitespace-nowrap"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={exporting}
-                className="min-h-[44px] rounded-lg bg-[#065F46] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#047857] disabled:opacity-60 whitespace-nowrap dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className="ink-btn min-h-[44px] rounded-[2px] px-5 text-xs uppercase disabled:opacity-50 whitespace-nowrap"
               >
-                {exporting ? 'Building Excel…' : 'Prepare Excel'}
+                {exporting ? 'Building…' : 'Prepare Excel'}
               </button>
             </>
           ) : (
@@ -300,18 +301,18 @@ export function ExcelExportModal({ open, onClose }: ExcelExportModalProps) {
                   type="button"
                   onClick={handleShare}
                   disabled={sharing}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-slate-50 disabled:opacity-60 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                  className="paper-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-4 text-xs uppercase disabled:opacity-50 whitespace-nowrap"
                 >
-                  <Share2 className="h-4 w-4 shrink-0" />
-                  {sharing ? 'Opening share…' : 'Share'}
+                  <Share2 className="h-3.5 w-3.5 shrink-0" />
+                  {sharing ? 'Opening…' : 'Share'}
                 </button>
               )}
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#065F46] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#047857] whitespace-nowrap dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className="ink-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-5 text-xs uppercase whitespace-nowrap"
               >
-                <Download className="h-4 w-4 shrink-0" />
+                <Download className="h-3.5 w-3.5 shrink-0" />
                 Download .xlsx
               </button>
             </>
