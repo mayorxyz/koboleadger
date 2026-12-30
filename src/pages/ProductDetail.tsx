@@ -37,6 +37,7 @@ export function ProductDetail() {
   const [mode, setMode] = useState<'restock' | 'adjust'>('restock');
   const [restockQty, setRestockQty] = useState('');
   const [restockCostInput, setRestockCostInput] = useState('');
+  const [restockResellPriceInput, setRestockResellPriceInput] = useState('');
   const [restockNote, setRestockNote] = useState('');
   const [adjustCount, setAdjustCount] = useState('');
   const [adjustReason, setAdjustReason] = useState('');
@@ -86,6 +87,10 @@ export function ProductDetail() {
     restockCostInput.trim() === ''
       ? product.costKobo
       : parseNairaToKobo(restockCostInput);
+  const parsedResellPrice =
+    restockResellPriceInput.trim() === ''
+      ? undefined
+      : parseNairaToKobo(restockResellPriceInput);
   const previewWeightedCost =
     Number.isInteger(parsedRestockQty) &&
     parsedRestockQty > 0 &&
@@ -112,15 +117,32 @@ export function ProductDetail() {
       setFormError('Enter a valid unit cost (e.g. 260 or 260.50).');
       return;
     }
+    if (parsedResellPrice === null) {
+      setFormError('Enter a valid resell price (e.g. 400 or 400.50).');
+      return;
+    }
     setSubmitting(true);
     try {
-      await restockProduct(productId, qty, restockNote, db, parsedRestockCost);
+      await restockProduct(
+        productId,
+        qty,
+        restockNote,
+        db,
+        parsedRestockCost,
+        parsedResellPrice
+      );
       setRestockQty('');
       setRestockCostInput('');
+      setRestockResellPriceInput('');
       setRestockNote('');
+      const updates: string[] = [];
+      if (parsedRestockCost !== product.costKobo) updates.push('updated average cost');
+      if (parsedResellPrice !== undefined && parsedResellPrice !== product.priceKobo) {
+        updates.push('updated resell price');
+      }
       showToast(
-        parsedRestockCost !== product.costKobo
-          ? `Added ${qty} to stock and updated average cost.`
+        updates.length > 0
+          ? `Added ${qty} to stock and ${updates.join(' and ')}.`
           : `Added ${qty} to stock.`
       );
     } catch (err) {
@@ -357,6 +379,23 @@ export function ProductDetail() {
                     </strong>
                   </p>
                 )}
+              </div>
+              <div>
+                <label
+                  htmlFor="restock-resell-price"
+                  className="font-mono block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]"
+                >
+                  Resell price (₦, optional)
+                </label>
+                <input
+                  id="restock-resell-price"
+                  type="text"
+                  inputMode="decimal"
+                  value={restockResellPriceInput}
+                  onChange={(e) => setRestockResellPriceInput(e.target.value)}
+                  placeholder={`Current: ${koboToInputValue(product.priceKobo) || '0'}`}
+                  className="paper-input money mt-1.5 min-h-[44px] w-full px-3.5 text-base sm:text-sm"
+                />
               </div>
               <div>
                 <label

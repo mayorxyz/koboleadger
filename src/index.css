@@ -495,6 +495,19 @@ h2 {
     0 4px 10px -4px rgba(var(--shadow-rgb), 0.22);
 }
 
+/* Keep native select menus in the same monochrome printed-paper palette. */
+.paper-select option {
+  background-color: var(--paper-pure);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.paper-select option:checked {
+  background-color: var(--ink);
+  color: var(--paper-pure);
+}
+
 /* Distressed real rubber ink stamps with fine dry-ink speckle */
 .stamp-box {
   position: relative;

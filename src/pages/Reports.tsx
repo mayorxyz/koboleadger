@@ -36,7 +36,7 @@ import {
   getLocalDateKey,
 } from '../services/dates';
 import { useToast } from '../components/Toast';
-import { Stamp, SignatureMark, TearLine, TapeStrip } from '../components/PaperMarks';
+import { Stamp, TearLine, TapeStrip } from '../components/PaperMarks';
 
 type ReportTab = 'sellers' | 'dead' | 'restock' | 'closing';
 
@@ -430,7 +430,6 @@ export function Reports() {
               </div>
 
                 <div className="paper-crease my-5" aria-hidden="true" />
-                <SignatureMark label="Approved by" name={shopName} />
               </div>
             </div>
           )}
@@ -916,7 +915,6 @@ export function Reports() {
             </button>
 
               <div className="paper-crease" aria-hidden="true" />
-              <SignatureMark label="Counted & signed" name={shopName} compact />
             </form>
           </div>
 

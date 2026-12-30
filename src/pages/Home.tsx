@@ -15,7 +15,7 @@ import { formatDateHeading } from '../services/dates';
 import { loadDemoData } from '../services/demo';
 import { SalesChart } from '../components/SalesChart';
 import { useToast } from '../components/Toast';
-import { Stamp, SignatureMark, ReceiptBarcode, TearLine, TapeStrip } from '../components/PaperMarks';
+import { Stamp, ReceiptBarcode, TearLine, TapeStrip } from '../components/PaperMarks';
 
 export function Home() {
   const { showToast } = useToast();
@@ -174,7 +174,6 @@ export function Home() {
             </button>
           </div>
 
-          <SignatureMark label="Prepared by" name="Shop Owner" className="mt-6" />
           </div>
         </div>
       </div>
@@ -282,14 +281,6 @@ export function Home() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleLoadDemo}
-              disabled={loadingDemo}
-              className="paper-btn min-h-[44px] rounded-[2px] px-4 text-xs uppercase whitespace-nowrap"
-            >
-              {loadingDemo ? 'Loading…' : 'Load sample'}
-            </button>
             <Link
               to="/products/new"
               className="ink-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] px-4 text-xs uppercase whitespace-nowrap"
@@ -448,14 +439,10 @@ export function Home() {
             )}
           </div>
 
-          <div className="mt-4 space-y-3">
-            <SignatureMark
-              label="Daily register"
-              name={shopName || 'KoboLedger'}
-              compact
-            />
-            <ReceiptBarcode code={`KL-${summary.todayKey.replaceAll('-', '')}`} />
-          </div>
+          <ReceiptBarcode
+            code={`KL-${summary.todayKey.replaceAll('-', '')}`}
+            className="mt-4"
+          />
         </section>
       </div>
     </div>

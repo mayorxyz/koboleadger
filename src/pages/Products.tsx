@@ -241,7 +241,7 @@ export function Products() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="paper-input min-h-[38px] flex-1 px-2.5 font-mono text-base sm:flex-none sm:text-xs"
+                className="paper-input paper-select min-h-[38px] flex-1 px-2.5 font-mono text-base sm:flex-none sm:text-xs"
               >
                 <option value="name">Name (A–Z)</option>
                 <option value="stock-asc">Lowest stock</option>

@@ -124,7 +124,8 @@ export async function restockProduct(
   qtyToAdd: number,
   note?: string,
   database: KoboLedgerDB = db,
-  unitCostKobo?: number
+  unitCostKobo?: number,
+  resellPriceKobo?: number
 ): Promise<number> {
   if (!Number.isInteger(qtyToAdd) || qtyToAdd <= 0) {
     throw new Error('Restock quantity must be a whole number greater than 0.');
@@ -134,6 +135,12 @@ export async function restockProduct(
     (!Number.isInteger(unitCostKobo) || unitCostKobo < 0)
   ) {
     throw new Error('Unit cost must be zero or a positive amount.');
+  }
+  if (
+    resellPriceKobo !== undefined &&
+    (!Number.isInteger(resellPriceKobo) || resellPriceKobo < 0)
+  ) {
+    throw new Error('Resell price must be zero or a positive amount.');
   }
 
   return database.transaction(
@@ -169,6 +176,7 @@ export async function restockProduct(
       await database.products.update(productId, {
         stock: nextStock,
         costKobo: nextCostKobo,
+        ...(resellPriceKobo !== undefined ? { priceKobo: resellPriceKobo } : {}),
       });
       await database.stockMovements.add({
         productId,

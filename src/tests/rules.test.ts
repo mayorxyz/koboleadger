@@ -198,6 +198,19 @@ describe('sales and stock transactions', () => {
     await restockProduct(emptyId, 4, 'Fresh stock', testDb, 7500);
     expect((await testDb.products.get(emptyId))?.costKobo).toBe(7500);
   });
+
+  it('updates the resell price only when one is provided during restock', async () => {
+    const id = await createProduct(
+      { name: 'Tea', category: 'Drinks', costKobo: 5000, priceKobo: 8000, stock: 5, lowStockLevel: 1 },
+      testDb
+    );
+
+    await restockProduct(id, 3, 'Supplier delivery', testDb, undefined, 9500);
+    expect((await testDb.products.get(id))?.priceKobo).toBe(9500);
+
+    await restockProduct(id, 2, 'No price change', testDb);
+    expect((await testDb.products.get(id))?.priceKobo).toBe(9500);
+  });
 });
 
 describe('midnight boundaries', () => {

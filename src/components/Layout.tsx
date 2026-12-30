@@ -105,17 +105,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </Link>
           )}
           <PWAInstallButton variant="sidebar" />
-          <button
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            className="paper-btn flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[2px] px-2.5 text-[11px] uppercase tracking-[0.06em] whitespace-nowrap"
-          >
-            <HelpCircle className="h-3.5 w-3.5 shrink-0" />
-            Help guide
-          </button>
-          <p className="pt-0.5 text-center font-mono text-[9.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-            {isOnline ? 'Local · Ready' : 'Offline · Saved locally'}
-          </p>
+          
         </div>
       </aside>
 

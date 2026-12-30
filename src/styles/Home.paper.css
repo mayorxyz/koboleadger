@@ -1,0 +1,151 @@
+/*
+ * Home page paper material layer.
+ * SVG textures are embedded as static background images: no animated or
+ * per-frame filters are applied to the scrolling page.
+ */
+
+:root {
+  --paper-base: #f7f4ec;
+  --paper-ink: #2b2823;
+  --paper-desk: #777b78;
+  --ink: #2b2823;
+  --ink-muted: #625d54;
+  --ink-soft: #49443c;
+  --paper-alt: #eeeae0;
+  --paper-shadow-contact: 0 1px 1px rgba(60, 48, 30, 0.18);
+  --paper-shadow-near: 0 3px 8px rgba(60, 48, 30, 0.12);
+  --paper-shadow-ambient: 0 16px 40px rgba(60, 48, 30, 0.10);
+}
+
+/* A quiet, matte desk visible around and between the sheets. */
+.paper-desk {
+  position: relative;
+  isolation: isolate;
+  color: var(--paper-ink);
+  background-color: var(--paper-desk);
+  background-image:
+    radial-gradient(ellipse at 12% 4%, rgba(255,255,255,.075), transparent 52%),
+    linear-gradient(125deg, #818580 0%, #777b78 55%, #707572 100%);
+  padding: clamp(10px, 1.5vw, 20px);
+  margin: calc(clamp(10px, 1.5vw, 20px) * -1);
+  min-height: 100%;
+}
+
+/* Fine fibre grain: high-frequency fractal noise, printed into the surface. */
+.paper-desk .paper-sheet,
+.paper-desk .paper-sheet-raised,
+.paper-desk .receipt-slip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--paper-ink);
+  background-color: var(--paper-base);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(255,255,255,.48), transparent 58%),
+    linear-gradient(135deg, rgba(255,255,255,.16) 0%, transparent 48%, rgba(75,65,48,.035) 100%);
+  border-radius: 1px;
+  font-family: Georgia, 'Times New Roman', serif;
+  box-shadow:
+    var(--paper-shadow-contact),
+    var(--paper-shadow-near),
+    var(--paper-shadow-ambient),
+    inset 1px 0 rgba(255,255,255,.72),
+    inset 0 1px rgba(255,255,255,.82),
+    inset -1px 0 rgba(80,68,49,.10),
+    inset 0 -1px rgba(80,68,49,.12);
+}
+
+/* The two static noise layers and the very shallow, top-left-lit paper tooth. */
+.paper-desk .paper-sheet::before,
+.paper-desk .paper-sheet-raised::before,
+.paper-desk .receipt-slip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.035'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.075' numOctaves='2' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffffff' surfaceScale='1.15' diffuseConstant='.55' result='light'%3E%3CfeDistantLight azimuth='225' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)' opacity='.07'/%3E%3C/svg%3E");
+  background-size: 420px 420px, 520px 520px, 360px 360px;
+  background-repeat: repeat, repeat, repeat;
+  mix-blend-mode: multiply;
+}
+
+/* Keep all real content above the texture layer. */
+.paper-desk .paper-sheet > *,
+.paper-desk .paper-sheet-raised > *,
+.paper-desk .receipt-slip > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A slightly more pronounced lift for the primary raised prompt. */
+.paper-desk .paper-sheet-raised {
+  box-shadow:
+    0 1px 1px rgba(60,48,30,.18),
+    0 4px 10px rgba(60,48,30,.13),
+    0 18px 42px rgba(60,48,30,.11),
+    inset 1px 0 rgba(255,255,255,.75),
+    inset 0 1px rgba(255,255,255,.85),
+    inset -1px 0 rgba(80,68,49,.10),
+    inset 0 -1px rgba(80,68,49,.12);
+}
+
+/* Receipts remain paper, but read as a lighter, thinner slip on the sheet. */
+.paper-desk .receipt-slip {
+  background-color: #f8f5ee;
+  box-shadow:
+    0 1px 1px rgba(60,48,30,.17),
+    0 3px 8px rgba(60,48,30,.11),
+    0 12px 28px rgba(60,48,30,.09),
+    inset 1px 0 rgba(255,255,255,.75),
+    inset 0 1px rgba(255,255,255,.85),
+    inset -1px 0 rgba(80,68,49,.09),
+    inset 0 -1px rgba(80,68,49,.10);
+}
+
+/* Ink should sit in the fibres rather than float above them. */
+.paper-desk .ink-print,
+.paper-desk .paper-sheet,
+.paper-desk .paper-sheet-raised,
+.paper-desk .receipt-slip {
+  color: var(--paper-ink);
+}
+
+/* Retain legibility and avoid expensive effects while scrolling. */
+.paper-desk .paper-sheet::before,
+.paper-desk .paper-sheet-raised::before,
+.paper-desk .receipt-slip::before {
+  contain: paint;
+}
+
+@media (max-width: 640px) {
+  .paper-desk {
+    padding: 9px;
+    margin: -9px;
+  }
+
+  .paper-desk .paper-sheet,
+  .paper-desk .paper-sheet-raised,
+  .paper-desk .receipt-slip {
+    box-shadow:
+      0 1px 1px rgba(60,48,30,.18),
+      0 3px 7px rgba(60,48,30,.11),
+      0 10px 24px rgba(60,48,30,.08),
+      inset 1px 0 rgba(255,255,255,.72),
+      inset 0 1px rgba(255,255,255,.82),
+      inset -1px 0 rgba(80,68,49,.10),
+      inset 0 -1px rgba(80,68,49,.12);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .paper-desk .paper-sheet::before,
+  .paper-desk .paper-sheet-raised::before,
+  .paper-desk .receipt-slip::before {
+    opacity: .55;
+  }
+}

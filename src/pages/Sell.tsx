@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -18,7 +19,7 @@ import { formatNairaExact, parseNairaToKobo } from '../services/money';
 import { formatDateTime } from '../services/dates';
 import { EmptyState } from '../components/EmptyState';
 import { useToast } from '../components/Toast';
-import { Stamp, SignatureMark, ReceiptBarcode, TearLine } from '../components/PaperMarks';
+import { Stamp, ReceiptBarcode, TearLine } from '../components/PaperMarks';
 
 interface CartEntry {
   product: Product;
@@ -232,7 +233,7 @@ export function Sell() {
     );
   }
 
-  // SIGNATURE SERRATED THERMAL RECEIPT CART
+  // SERRATED THERMAL RECEIPT CART
   const receiptSlipCart = (
     <div className="receipt-slip">
       <div className="px-3.5 py-4 sm:px-5 sm:py-5">
@@ -249,33 +250,24 @@ export function Sell() {
               {formatDateTime(Date.now())}
             </p>
           </div>
-          {cartEntries.length > 0 ? (
-            <button
-              type="button"
-              onClick={clearCart}
-              className="paper-btn inline-flex min-h-[36px] shrink-0 items-center rounded-[2px] px-2.5 text-[11px] uppercase"
-            >
-              Clear
-            </button>
-          ) : (
-            <Stamp variant="dashed" tilt="right">
-              DRAFT
-            </Stamp>
-          )}
-        </div>
-
-        <TearLine label="ITEMS" />
-
-        {/* Line items */}
-        <div className="max-h-[40vh] overflow-y-auto py-1 lg:max-h-[34vh]">
           {cartEntries.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center">
-              <ShoppingBag className="mb-2 h-5 w-5 text-[var(--ink-muted)]" />
+            <div className="py-8 text-center">
+              <ShoppingBag className="mx-auto mb-2 h-5 w-5 text-[var(--ink-muted)]" />
               <p className="font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Tap an item to print on slip
               </p>
             </div>
           ) : (
+            <>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={clearCart}
+                  className="paper-btn inline-flex min-h-[36px] shrink-0 items-center rounded-[2px] px-2.5 text-[11px] uppercase"
+                >
+                  Clear
+                </button>
+              </div>
             <ul className="divide-y divide-dotted divide-[var(--ink)]">
               {cartEntries.map(({ product, qty }) => (
                 <li key={product.id} className="py-3">
@@ -325,6 +317,7 @@ export function Sell() {
                 </li>
               ))}
             </ul>
+            </>
           )}
         </div>
 
@@ -468,7 +461,6 @@ export function Sell() {
           {submitting ? 'Printing…' : `Complete · ${formatNairaExact(totalKobo)}`}
         </button>
 
-        <SignatureMark label="Cashier" name={shopName} compact className="mt-4" />
         <ReceiptBarcode code={`POS-${totalItems}-${Math.round(totalKobo / 100)}`} className="mt-3" />
       </div>
     </div>
@@ -645,20 +637,23 @@ export function Sell() {
 
       {/* Sticky mobile total bar */}
       {!mobileShowCart && totalItems > 0 && (
-        <div className="sheet-enter fixed right-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px))] left-0 z-30 border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-3 py-2 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileShowCart(true)}
-            className="ink-btn flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[2px] px-3.5 text-[11px] uppercase tracking-[0.05em]"
-          >
-            <span key={totalItems} className="pop-in money whitespace-nowrap">
-              {totalItems} {totalItems === 1 ? 'item' : 'items'} · Slip
-            </span>
-            <span className="money text-sm font-bold whitespace-nowrap">
-              {formatNairaExact(totalKobo)}
-            </span>
-          </button>
-        </div>
+        createPortal(
+          <div className="sheet-enter fixed right-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px))] left-0 z-30 border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-3 py-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileShowCart(true)}
+              className="ink-btn flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[2px] px-3.5 text-[11px] uppercase tracking-[0.05em]"
+            >
+              <span key={totalItems} className="pop-in money whitespace-nowrap">
+                {totalItems} {totalItems === 1 ? 'item' : 'items'} · Slip
+              </span>
+              <span className="money text-sm font-bold whitespace-nowrap">
+                {formatNairaExact(totalKobo)}
+              </span>
+            </button>
+          </div>,
+          document.body
+        )
       )}
     </div>
   );

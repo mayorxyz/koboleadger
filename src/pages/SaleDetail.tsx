@@ -8,7 +8,7 @@ import { formatNairaExact } from '../services/money';
 import { formatDateTime } from '../services/dates';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { useToast } from '../components/Toast';
-import { Stamp, SignatureMark, ReceiptBarcode, TearLine, TapeStrip } from '../components/PaperMarks';
+import { Stamp, ReceiptBarcode, TearLine, TapeStrip } from '../components/PaperMarks';
 
 export function SaleDetail() {
   const { id } = useParams<{ id: string }>();
@@ -197,12 +197,6 @@ export function SaleDetail() {
             {sale.voided ? 'EXCLUDED' : `PROFIT ${formatNairaExact(sale.profitKobo)}`}
           </span>
         </div>
-
-        <SignatureMark
-          label="Cashier / Authorized"
-          name={shopName}
-          className="mt-6"
-        />
 
           <div className="paper-crease my-5" aria-hidden="true" />
 
